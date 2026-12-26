@@ -1,0 +1,5 @@
+subject,visit,age,score,site,label
+A,2025-01-03,20,7,North,0
+B,2025-01-05,25,9,South,1
+C,2025-01-08,29,6,North,0
+D,2025-02-02,50,5,South,1

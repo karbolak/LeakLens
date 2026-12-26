@@ -1,0 +1,13 @@
+dimensions,method,threshold,noise_sd,splits,splits_flagged,planted_pairs_located
+2,fixed,0.015,0,50,50,
+2,fixed,0.015,0.001,50,50,50
+2,fixed,0.015,0.01,50,50,44
+2,calibrated,0.0014491232328520606,0,50,1,
+2,calibrated,0.0014491232328520606,0.001,50,44,44
+2,calibrated,0.0014491232328520606,0.01,50,1,0
+6,fixed,0.015,0,50,0,
+6,fixed,0.015,0.001,50,50,50
+6,fixed,0.015,0.01,50,48,48
+6,calibrated,0.12021041461891227,0,50,2,
+6,calibrated,0.12021041461891227,0.001,50,50,50
+6,calibrated,0.12021041461891227,0.01,50,50,50

@@ -1,0 +1,638 @@
+{
+  "development": {
+    "pairs": 28,
+    "true_positives": 28,
+    "false_positives": 0,
+    "missed": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "corrected_flagged": 0,
+    "cases": [
+      {
+        "case": "scale",
+        "expected": [
+          "pre_split_fit"
+        ],
+        "predicted": [
+          "pre_split_fit"
+        ]
+      },
+      {
+        "case": "scale",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "helper",
+        "expected": [
+          "pre_split_fit"
+        ],
+        "predicted": [
+          "pre_split_fit"
+        ]
+      },
+      {
+        "case": "helper",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "nested helper",
+        "expected": [
+          "pre_split_fit"
+        ],
+        "predicted": [
+          "pre_split_fit"
+        ]
+      },
+      {
+        "case": "nested helper",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "selection",
+        "expected": [
+          "pre_split_selection"
+        ],
+        "predicted": [
+          "pre_split_selection"
+        ]
+      },
+      {
+        "case": "selection",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "sampling",
+        "expected": [
+          "pre_split_resample"
+        ],
+        "predicted": [
+          "pre_split_resample"
+        ]
+      },
+      {
+        "case": "sampling",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "randomness",
+        "expected": [
+          "unseeded_split"
+        ],
+        "predicted": [
+          "unseeded_split"
+        ]
+      },
+      {
+        "case": "randomness",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "training score",
+        "expected": [
+          "train_score"
+        ],
+        "predicted": [
+          "train_score"
+        ]
+      },
+      {
+        "case": "training score",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "ranking",
+        "expected": [
+          "hard_auc"
+        ],
+        "predicted": [
+          "hard_auc"
+        ]
+      },
+      {
+        "case": "ranking",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "shift",
+        "expected": [
+          "future_shift"
+        ],
+        "predicted": [
+          "future_shift"
+        ]
+      },
+      {
+        "case": "shift",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "window",
+        "expected": [
+          "centered_window"
+        ],
+        "predicted": [
+          "centered_window"
+        ]
+      },
+      {
+        "case": "window",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "join",
+        "expected": [
+          "future_join"
+        ],
+        "predicted": [
+          "future_join"
+        ]
+      },
+      {
+        "case": "join",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "encoding",
+        "expected": [
+          "in_sample_encoding"
+        ],
+        "predicted": [
+          "in_sample_encoding"
+        ]
+      },
+      {
+        "case": "encoding",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "validation",
+        "expected": [
+          "pre_cv_fit"
+        ],
+        "predicted": [
+          "pre_cv_fit"
+        ]
+      },
+      {
+        "case": "validation",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "selection cv",
+        "expected": [
+          "pre_cv_fit"
+        ],
+        "predicted": [
+          "pre_cv_fit"
+        ]
+      },
+      {
+        "case": "selection cv",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "search cv",
+        "expected": [
+          "pre_cv_fit"
+        ],
+        "predicted": [
+          "pre_cv_fit"
+        ]
+      },
+      {
+        "case": "search cv",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "resample cv",
+        "expected": [
+          "pre_cv_fit"
+        ],
+        "predicted": [
+          "pre_cv_fit"
+        ]
+      },
+      {
+        "case": "resample cv",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "holdout transform",
+        "expected": [
+          "holdout_fit"
+        ],
+        "predicted": [
+          "holdout_fit"
+        ]
+      },
+      {
+        "case": "holdout transform",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "holdout model",
+        "expected": [
+          "holdout_fit"
+        ],
+        "predicted": [
+          "holdout_fit"
+        ]
+      },
+      {
+        "case": "holdout model",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "fit helper",
+        "expected": [
+          "holdout_fit"
+        ],
+        "predicted": [
+          "holdout_fit"
+        ]
+      },
+      {
+        "case": "fit helper",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "tuning",
+        "expected": [
+          "holdout_tuning"
+        ],
+        "predicted": [
+          "holdout_tuning"
+        ]
+      },
+      {
+        "case": "tuning",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "resampled evaluation",
+        "expected": [
+          "holdout_resample"
+        ],
+        "predicted": [
+          "holdout_resample"
+        ]
+      },
+      {
+        "case": "resampled evaluation",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "early stopping",
+        "expected": [
+          "holdout_monitor"
+        ],
+        "predicted": [
+          "holdout_monitor"
+        ]
+      },
+      {
+        "case": "early stopping",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "in sample metric",
+        "expected": [
+          "train_metric"
+        ],
+        "predicted": [
+          "train_metric"
+        ]
+      },
+      {
+        "case": "in sample metric",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "reversed metric",
+        "expected": [
+          "reversed_metric"
+        ],
+        "predicted": [
+          "reversed_metric"
+        ]
+      },
+      {
+        "case": "reversed metric",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "fold reuse",
+        "expected": [
+          "fold_state"
+        ],
+        "predicted": [
+          "fold_state"
+        ]
+      },
+      {
+        "case": "fold reuse",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "warm start",
+        "expected": [
+          "fold_state"
+        ],
+        "predicted": [
+          "fold_state"
+        ]
+      },
+      {
+        "case": "warm start",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "notebook state",
+        "expected": [
+          "cell_order"
+        ],
+        "predicted": [
+          "cell_order"
+        ]
+      },
+      {
+        "case": "notebook state",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "notebook helper",
+        "expected": [
+          "pre_split_fit"
+        ],
+        "predicted": [
+          "pre_split_fit"
+        ]
+      },
+      {
+        "case": "notebook helper",
+        "expected": [],
+        "predicted": []
+      }
+    ]
+  },
+  "challenge": {
+    "pairs": 16,
+    "true_positives": 15,
+    "false_positives": 0,
+    "missed": 1,
+    "precision": 1.0,
+    "recall": 0.9375,
+    "corrected_flagged": 0,
+    "cases": [
+      {
+        "case": "keyword helper",
+        "expected": [
+          "holdout_fit"
+        ],
+        "predicted": [
+          "holdout_fit"
+        ]
+      },
+      {
+        "case": "keyword helper",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "second split",
+        "expected": [
+          "holdout_fit"
+        ],
+        "predicted": [
+          "holdout_fit"
+        ]
+      },
+      {
+        "case": "second split",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "dataframe mutation",
+        "expected": [
+          "pre_split_fit"
+        ],
+        "predicted": [
+          "pre_split_fit"
+        ]
+      },
+      {
+        "case": "dataframe mutation",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "manual normalization",
+        "expected": [
+          "pre_split_fit"
+        ],
+        "predicted": [
+          "pre_split_fit"
+        ]
+      },
+      {
+        "case": "manual normalization",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "wrapped hyperparameters",
+        "expected": [
+          "holdout_tuning"
+        ],
+        "predicted": [
+          "holdout_tuning"
+        ]
+      },
+      {
+        "case": "wrapped hyperparameters",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "transformed copy",
+        "expected": [
+          "pre_cv_fit"
+        ],
+        "predicted": [
+          "pre_cv_fit"
+        ]
+      },
+      {
+        "case": "transformed copy",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "indirect callable",
+        "expected": [
+          "holdout_fit"
+        ],
+        "predicted": [
+          "holdout_fit"
+        ]
+      },
+      {
+        "case": "indirect callable",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "column shift",
+        "expected": [
+          "future_shift"
+        ],
+        "predicted": [
+          "future_shift"
+        ]
+      },
+      {
+        "case": "column shift",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "probability vs prediction",
+        "expected": [
+          "hard_auc"
+        ],
+        "predicted": [
+          "hard_auc"
+        ]
+      },
+      {
+        "case": "probability vs prediction",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "held out scoring",
+        "expected": [
+          "train_metric"
+        ],
+        "predicted": [
+          "train_metric"
+        ]
+      },
+      {
+        "case": "held out scoring",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "precomputed validation set",
+        "expected": [
+          "holdout_monitor"
+        ],
+        "predicted": [
+          "holdout_monitor"
+        ]
+      },
+      {
+        "case": "precomputed validation set",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "branch selected",
+        "expected": [
+          "pre_split_fit"
+        ],
+        "predicted": [
+          "pre_split_fit"
+        ]
+      },
+      {
+        "case": "branch selected",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "conditional use",
+        "expected": [
+          "holdout_fit"
+        ],
+        "predicted": [
+          "holdout_fit"
+        ]
+      },
+      {
+        "case": "conditional use",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "dynamic feature",
+        "expected": [
+          "pre_split_fit"
+        ],
+        "predicted": []
+      },
+      {
+        "case": "dynamic feature",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "function selection",
+        "expected": [
+          "pre_split_selection"
+        ],
+        "predicted": [
+          "pre_split_selection"
+        ]
+      },
+      {
+        "case": "function selection",
+        "expected": [],
+        "predicted": []
+      },
+      {
+        "case": "fold pipeline",
+        "expected": [
+          "pre_cv_fit"
+        ],
+        "predicted": [
+          "pre_cv_fit"
+        ]
+      },
+      {
+        "case": "fold pipeline",
+        "expected": [],
+        "predicted": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+[
+  [
+    "scale",
+    "pre_split_fit",
+    "z=StandardScaler().fit_transform(x)\ntrain_test_split(z,y,random_state=1)",
+    "a,b,c,d=train_test_split(x,y,random_state=1)\nz=StandardScaler().fit_transform(a)"
+  ],
+  [
+    "helper",
+    "pre_split_fit",
+    "def normalize(data):\n    scaler=StandardScaler()\n    scaler.fit(data)\n    return scaler.transform(data)\nz=normalize(x)\ntrain_test_split(z,y,random_state=1)",
+    "def normalize(data):\n    return StandardScaler().fit_transform(data)\na,b=train_test_split(x,random_state=1)\nz=normalize(a)"
+  ],
+  [
+    "nested helper",
+    "pre_split_fit",
+    "def learn(x):\n    return MinMaxScaler().fit_transform(x)\ndef wrap(a):\n    return learn(a).copy()\ntrain_test_split(wrap(a=x),random_state=1)",
+    "def wrap(a):\n    return Normalizer().fit_transform(a)\ntrain_test_split(wrap(a=x),random_state=1)"
+  ],
+  [
+    "selection",
+    "pre_split_selection",
+    "from sklearn.decomposition import PCA as Reduce\nX=Reduce(3).fit_transform(X)\ntrain_test_split(X[:, :2],random_state=1)",
+    "transform=PCA(3)\na,b=train_test_split(x,random_state=1)\ntransform.fit_transform(a)"
+  ],
+  [
+    "sampling",
+    "pre_split_resample",
+    "def augment(a,b):\n    return SMOTE().fit_resample(a,b)\nxx,yy=augment(x,y)\ntrain_test_split(xx,yy,random_state=1)",
+    "a,b,c,d=train_test_split(x,y,random_state=1)\nxx,yy=SMOTE().fit_resample(a,c)"
+  ],
+  [
+    "randomness",
+    "unseeded_split",
+    "train_test_split(x,y)",
+    "train_test_split(x,y,shuffle=False)"
+  ],
+  [
+    "training score",
+    "train_score",
+    "model.fit(x,y)\nalias=x\nmodel.score(alias,y)",
+    "model.fit(x,y)\nx=other_data\nmodel.score(x,other_labels)"
+  ],
+  [
+    "ranking",
+    "hard_auc",
+    "def labels(model,x):\n    return model.predict(x)\nroc_auc_score(y,labels(m,x))",
+    "def scores(model,x):\n    return model.predict_proba(x)[:,1]\nroc_auc_score(y,scores(m,x))"
+  ],
+  [
+    "shift",
+    "future_shift",
+    "x.shift(periods=-2)",
+    "x.shift(2)"
+  ],
+  [
+    "window",
+    "centered_window",
+    "x.rolling(5,center=True)",
+    "x.rolling(5,center=False)"
+  ],
+  [
+    "join",
+    "future_join",
+    "pd.merge_asof(left,right,direction='nearest')",
+    "pd.merge_asof(left,right,direction='backward')"
+  ],
+  [
+    "encoding",
+    "in_sample_encoding",
+    "e=TargetEncoder()\ne.fit(x,y)\ne.transform(x)",
+    "e=TargetEncoder()\ne.fit_transform(x,y)"
+  ],
+  [
+    "validation",
+    "pre_cv_fit",
+    "z=StandardScaler().fit_transform(x)\ncross_val_score(clf,z,y)",
+    "cross_val_score(make_pipeline(StandardScaler(),clf),x,y)"
+  ],
+  [
+    "selection cv",
+    "pre_cv_fit",
+    "z=SelectKBest().fit_transform(x,y)\ncross_validate(clf,X=z,y=y)",
+    "cross_validate(make_pipeline(SelectKBest(),clf),X=x,y=y)"
+  ],
+  [
+    "search cv",
+    "pre_cv_fit",
+    "z=PCA().fit_transform(x)\nsearch=GridSearchCV(clf,params)\nsearch.fit(z,y)",
+    "search=GridSearchCV(make_pipeline(PCA(),clf),params)\nsearch.fit(x,y)"
+  ],
+  [
+    "resample cv",
+    "pre_cv_fit",
+    "xx,yy=SMOTE().fit_resample(x,y)\ncross_val_predict(clf,xx,yy)",
+    "cross_val_predict(make_pipeline(SMOTE(),clf),x,y)"
+  ],
+  [
+    "holdout transform",
+    "holdout_fit",
+    "a,b=train_test_split(x,random_state=1)\nStandardScaler().fit_transform(b)",
+    "a,b=train_test_split(x,random_state=1)\ns=StandardScaler().fit(a)\ns.transform(b)"
+  ],
+  [
+    "holdout model",
+    "holdout_fit",
+    "a,b,c,d=train_test_split(x,y,random_state=1)\ntest_copy=b.copy()\nmodel.fit(test_copy,d)",
+    "a,b,c,d=train_test_split(x,y,random_state=1)\nmodel.fit(a,c)\nmodel.score(b,d)"
+  ],
+  [
+    "fit helper",
+    "holdout_fit",
+    "def train(m,X,y):\n    m.fit(X,y)\na,b,c,d=train_test_split(x,y,random_state=1)\ntrain(clf,b,d)",
+    "def train(m,X,y):\n    m.fit(X,y)\na,b,c,d=train_test_split(x,y,random_state=1)\ntrain(clf,a,c)"
+  ],
+  [
+    "tuning",
+    "holdout_tuning",
+    "a,b,c,d=train_test_split(x,y,random_state=1)\nGridSearchCV(clf,params).fit(b,d)",
+    "a,b,c,d=train_test_split(x,y,random_state=1)\nGridSearchCV(clf,params).fit(a,c)"
+  ],
+  [
+    "resampled evaluation",
+    "holdout_resample",
+    "a,b,c,d=train_test_split(x,y,random_state=1)\nSMOTE().fit_resample(b,d)",
+    "a,b,c,d=train_test_split(x,y,random_state=1)\nSMOTE().fit_resample(a,c)"
+  ],
+  [
+    "early stopping",
+    "holdout_monitor",
+    "a,b,c,d=train_test_split(x,y,random_state=1)\nmodel.fit(a,c,eval_set=[(b,d)])",
+    "a,b,c,d=train_test_split(x,y,random_state=1)\nmodel.fit(a,c,eval_set=[(dev,dev_y)])"
+  ],
+  [
+    "in sample metric",
+    "train_metric",
+    "m.fit(x,y)\npred=m.predict(x)\naccuracy_score(y,pred)",
+    "m.fit(x,y)\npred=m.predict(xt)\naccuracy_score(yt,pred)"
+  ],
+  [
+    "reversed metric",
+    "reversed_metric",
+    "pred=m.predict(x)\nrecall_score(pred,y)",
+    "pred=m.predict(x)\nrecall_score(y,pred)"
+  ],
+  [
+    "fold reuse",
+    "fold_state",
+    "clf=SGDClassifier()\nfor a,b in cv.split(x):\n    clf.partial_fit(x[a],y[a])",
+    "for a,b in cv.split(x):\n    clf=SGDClassifier()\n    clf.partial_fit(x[a],y[a])"
+  ],
+  [
+    "warm start",
+    "fold_state",
+    "clf=RandomForestClassifier(warm_start=True)\nfor a,b in cv.split(x):\n    clf.fit(x[a],y[a])",
+    "clf=RandomForestClassifier()\nfor a,b in cv.split(x):\n    clf.fit(x[a],y[a])"
+  ],
+  [
+    "notebook state",
+    "cell_order",
+    [
+      [
+        2,
+        "x=1"
+      ],
+      [
+        1,
+        "print(x)"
+      ]
+    ],
+    [
+      [
+        1,
+        "x=1"
+      ],
+      [
+        2,
+        "print(x)"
+      ]
+    ]
+  ],
+  [
+    "notebook helper",
+    "pre_split_fit",
+    [
+      [
+        1,
+        "def f(x):\n    return StandardScaler().fit_transform(x)"
+      ],
+      [
+        2,
+        "z=f(x)"
+      ],
+      [
+        3,
+        "train_test_split(z, random_state=1)"
+      ]
+    ],
+    [
+      [
+        1,
+        "def f(x):\n    return StandardScaler().fit_transform(x)"
+      ],
+      [
+        2,
+        "a,b=train_test_split(x, random_state=1)"
+      ],
+      [
+        3,
+        "z=f(a)"
+      ]
+    ]
+  ]
+]

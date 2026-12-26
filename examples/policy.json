@@ -1,0 +1,10 @@
+{
+  "columns": {
+    "age": {"kind": "integer", "required": true, "bounds": [0, 120]},
+    "score": {"bounds": [0, 10], "coverage": 0.95},
+    "site": {"allowed": ["North", "South"]},
+    "subject": {"pattern": "[A-Z]", "length": [1, 1]}
+  },
+  "keys": [["subject", "visit"]],
+  "rows": [3, 100000]
+}

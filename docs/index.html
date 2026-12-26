@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeakLens · Check reference</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#193234;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1080px;margin:auto;padding:28px 5%}header{background:#102e32;color:#fff}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}nav b{margin-right:auto;letter-spacing:-.7px;font-size:22px}
+header a{color:#c3efde}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.045em;line-height:1.04;margin:36px 0 12px}
+header p{max-width:650px;color:#d0dfdf}a{color:#126253;text-underline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:10px;background:#082124;color:#b9f4d0;font-size:14px}
+h2{font-size:20px;margin-top:0}form{display:flex;gap:10px;flex-wrap:wrap}
+select,input{font:inherit;padding:12px;border:1px solid #becac4;border-radius:8px;min-width:0;background:white;color:inherit}
+input{flex:1 1 270px}select{flex:1 1 180px}#status{font-size:14px;color:#49635f}details{background:white;border:1px solid #dfe5df;border-radius:10px;margin-bottom:8px}
+summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns: minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}code,small{font:600 14px monospace;overflow-wrap:anywhere;color:#006756}
+small{font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:#ecf4ec;padding:4px 8px;border-radius:6px}
+details[open]{border-color:#40816e}details[open] summary{background:#eff6ef}details div{padding:0 18px 14px;overflow-wrap:anywhere}
+details:target{outline:2px solid #40816e}details p{margin:10px 0}summary span{font-size:15px}
+@media(max-width:680px){summary{grid-template-columns:1fr auto}summary span{grid-row:2;grid-column:1/-1}small{grid-column:2;grid-row:1}nav{gap:10px}}
+</style></head>
+<body><header><div>
+<nav><b>LeakLens</b><a href="guide.md">Field guide</a><a href="../examples/report.html">Example report</a><a href="../skills/leaklens/SKILL.md">Agent skill</a></nav>
+<h1>Check reference</h1>
+<p>Find the evidence behind an alert, see what inputs it needs and choose a repair. Expand a row for details.</p>
+<pre>leaklens plan train.csv
+leaklens checks group_overlap
+leaklens scan src</pre></div></header>
+<main><h2>Explore the catalog</h2>
+<form><input id="query" type="search" aria-label="Search checks" placeholder="Search by code, risk or repair">
+<select id="category" aria-label="Category"><option value="">All categories</option><option>Categories</option><option>Chronology</option><option>Contracts</option><option>Dependence</option><option>Distributions</option><option>Drift</option><option>Geography</option><option>Groups</option><option>Identity</option><option>Images</option><option>Labels</option><option>Models</option><option>Outcomes</option><option>Overlap</option><option>Parsing</option><option>Predictions</option><option>Provenance</option><option>Proxies</option><option>Quality</option><option>Relationships</option><option>Repetition</option><option>Sampling</option><option>Schema</option><option>Slices</option><option>Source</option><option>Text</option><option>Validation</option><option>Weights</option></select></form>
+<p id="status" role="status"></p>
+<section><details id="absent_class" data-category="Labels"><summary><code>absent_class</code>
+<span>Training classes absent from evaluation</span><small>Labels</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Ensure holdout supports class-specific metrics.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#absent_class">Permalink</a></div></details>
+<details id="accuracy_gap" data-category="Slices"><summary><code>accuracy_gap</code>
+<span>Subgroup accuracy differs</span><small>Slices</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability, slices</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check denominator support, selection effects and uncertainty before acting.</p><a href="https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html">Reference 1</a> · <a href="#accuracy_gap">Permalink</a></div></details>
+<details id="adversarial_shift" data-category="Models"><summary><code>adversarial_shift</code>
+<span>Model distinguishes training and test rows</span><small>Models</small></summary><div>
+<p><b>Inputs</b> &nbsp; probes</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect source metadata and compare representative subpopulations.</p><a href="https://arxiv.org/abs/1610.06545">Reference 1</a> · <a href="https://scikit-learn.org/dev/modules/outlier_detection.html">Reference 2</a> · <a href="https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html">Reference 3</a> · <a href="#adversarial_shift">Permalink</a></div></details>
+<details id="baseline_loss" data-category="Predictions"><summary><code>baseline_loss</code>
+<span>Brier loss worse than training prevalence</span><small>Predictions</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check class order and compare with a constant prediction.</p><a href="https://scikit-learn.org/stable/modules/calibration">Reference 1</a> · <a href="https://scikit-learn.org/dev/modules/generated/sklearn.dummy.DummyClassifier.html">Reference 2</a> · <a href="#baseline_loss">Permalink</a></div></details>
+<details id="blank" data-category="Quality"><summary><code>blank</code>
+<span>Whitespace or empty strings</span><small>Quality</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Standardise missing value markers.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#blank">Permalink</a></div></details>
+<details id="bounds" data-category="Contracts"><summary><code>bounds</code>
+<span>Outside declared inclusive bounds</span><small>Contracts</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.columns</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Check units and parsing against the schema.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#bounds">Permalink</a></div></details>
+<details id="calibration_gap" data-category="Predictions"><summary><code>calibration_gap</code>
+<span>Large ten-bin calibration error</span><small>Predictions</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect reliability curves and calibrate on separate validation data.</p><a href="https://scikit-learn.org/stable/modules/calibration">Reference 1</a> · <a href="https://scikit-learn.org/dev/modules/generated/sklearn.dummy.DummyClassifier.html">Reference 2</a> · <a href="#calibration_gap">Permalink</a></div></details>
+<details id="cardinality" data-category="Contracts"><summary><code>cardinality</code>
+<span>Distinct count outside contract</span><small>Contracts</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.columns</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Review grouping keys and category dictionary.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#cardinality">Permalink</a></div></details>
+<details id="cardinality_shift" data-category="Categories"><summary><code>cardinality_shift</code>
+<span>Distinct count changed at least threefold</span><small>Categories</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect category merging and key granularity.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#cardinality_shift">Permalink</a></div></details>
+<details id="category_alias" data-category="Quality"><summary><code>category_alias</code>
+<span>Category spelling differs by case or padding</span><small>Quality</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Check category semantics before trimming and folding case.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#category_alias">Permalink</a></div></details>
+<details id="category_shift" data-category="Drift"><summary><code>category_shift</code>
+<span>Category proportions differ</span><small>Drift</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect split selection and cohort representation.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#category_shift">Permalink</a></div></details>
+<details id="cell_order" data-category="Source"><summary><code>cell_order</code>
+<span>Notebook execution counts go backwards</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Execution counts decrease. Inspect hidden state and reproduce in a fresh trusted environment.</p><a href="https://arxiv.org/abs/2504.16180">Reference 1</a> · <a href="#cell_order">Permalink</a></div></details>
+<details id="centered_window" data-category="Source"><summary><code>centered_window</code>
+<span>Centered rolling windows can include later events</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Centered rolling windows can see future observations. Use trailing history for forecasting.</p><a href="https://scikit-learn.org/dev/auto_examples/applications/plot_time_series_lagged_features.html">Reference 1</a> · <a href="#centered_window">Permalink</a></div></details>
+<details id="class_group_support" data-category="Groups"><summary><code>class_group_support</code>
+<span>A class has fewer than two known groups</span><small>Groups</small></summary><div>
+<p><b>Inputs</b> &nbsp; group, target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Acquire independent groups before grouped evaluation.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">Reference 1</a> · <a href="#class_group_support">Permalink</a></div></details>
+<details id="completeness" data-category="Contracts"><summary><code>completeness</code>
+<span>Coverage below declared minimum</span><small>Contracts</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.columns</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Inspect missing source partitions.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#completeness">Permalink</a></div></details>
+<details id="compound_key" data-category="Relationships"><summary><code>compound_key</code>
+<span>Incomplete or repeated compound key</span><small>Relationships</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.keys</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Repair key fields and one-to-many joins.</p><a href="https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/">Reference 1</a> · <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html">Reference 2</a> · <a href="#compound_key">Permalink</a></div></details>
+<details id="confident_error" data-category="Predictions"><summary><code>confident_error</code>
+<span>High-confidence disagreement</span><small>Predictions</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Review annotations and feature availability. Retain the original label until adjudicated.</p><a href="https://scikit-learn.org/stable/modules/calibration">Reference 1</a> · <a href="https://scikit-learn.org/dev/modules/generated/sklearn.dummy.DummyClassifier.html">Reference 2</a> · <a href="#confident_error">Permalink</a></div></details>
+<details id="conflict" data-category="Repetition"><summary><code>conflict</code>
+<span>Matching features have different labels</span><small>Repetition</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check annotation consistency and missing explanatory features.</p><a href="https://arxiv.org/abs/2207.07048">Reference 1</a> · <a href="#conflict">Permalink</a></div></details>
+<details id="constant" data-category="Quality"><summary><code>constant</code>
+<span>Single observed value</span><small>Quality</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Review variance and any informative missingness.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#constant">Permalink</a></div></details>
+<details id="control_char" data-category="Parsing"><summary><code>control_char</code>
+<span>Hidden control or zero-width characters</span><small>Parsing</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Inspect encoding and clean unintended controls.</p><a href="https://docs.deepchecks.com/dev/tabular/auto_checks/data_integrity/plot_mixed_nulls.html">Reference 1</a> · <a href="#control_char">Permalink</a></div></details>
+<details id="correlation" data-category="Proxies"><summary><code>correlation</code>
+<span>Nearly linear relationship with target</span><small>Proxies</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check for transformed labels and run an ablation.</p><a href="https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html">Reference 1</a> · <a href="#correlation">Permalink</a></div></details>
+<details id="cv_overlap" data-category="Validation"><summary><code>cv_overlap</code>
+<span>Fold trains on validation positions</span><small>Validation</small></summary><div>
+<p><b>Inputs</b> &nbsp; audit_cv</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Repair the splitter before fitting.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">Reference 1</a> · <a href="#cv_overlap">Permalink</a></div></details>
+<details id="cv_repeated_index" data-category="Validation"><summary><code>cv_repeated_index</code>
+<span>Repeated fold positions</span><small>Validation</small></summary><div>
+<p><b>Inputs</b> &nbsp; audit_cv</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check bootstrap sampling and score weighting.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">Reference 1</a> · <a href="#cv_repeated_index">Permalink</a></div></details>
+<details id="dependency_shift" data-category="Dependence"><summary><code>dependency_shift</code>
+<span>Pairwise correlation changed sharply</span><small>Dependence</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect alignment, joins and unit signs.</p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html">Reference 1</a> · <a href="#dependency_shift">Permalink</a></div></details>
+<details id="domain" data-category="Contracts"><summary><code>domain</code>
+<span>Outside allowed vocabulary</span><small>Contracts</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.columns</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Map aliases to approved categories.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#domain">Permalink</a></div></details>
+<details id="dominant_value" data-category="Categories"><summary><code>dominant_value</code>
+<span>One value covers at least 98% of observations</span><small>Categories</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Check fallback defaults and ablate near constants.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#dominant_value">Permalink</a></div></details>
+<details id="duplicate_column" data-category="Schema"><summary><code>duplicate_column</code>
+<span>Identical to another training column</span><small>Schema</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Remove redundant features.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#duplicate_column">Permalink</a></div></details>
+<details id="duplicate_id" data-category="Identity"><summary><code>duplicate_id</code>
+<span>Repeated sample ID</span><small>Identity</small></summary><div>
+<p><b>Inputs</b> &nbsp; sample_id</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Check join cardinality and sample granularity.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">Reference 1</a> · <a href="#duplicate_id">Permalink</a></div></details>
+<details id="early_label" data-category="Chronology"><summary><code>early_label</code>
+<span>Outcome timestamp precedes prediction</span><small>Chronology</small></summary><div>
+<p><b>Inputs</b> &nbsp; timestamp, label_time</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Verify temporal joins and definition of label time.</p><a href="https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins">Reference 1</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Reference 2</a> · <a href="#early_label">Permalink</a></div></details>
+<details id="effective_sample" data-category="Weights"><summary><code>effective_sample</code>
+<span>Effective sample size below half the rows</span><small>Weights</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.weight</p><p><b>Priority</b> &nbsp; warning or critical when all weights are zero</p>
+<p><b>Next step</b> &nbsp; Inspect extreme weights and sampling bias.</p><a href="../CHECKS.md">Design notes</a> · <a href="#effective_sample">Permalink</a></div></details>
+<details id="embargo" data-category="Chronology"><summary><code>embargo</code>
+<span>Training rows inside requested gap</span><small>Chronology</small></summary><div>
+<p><b>Inputs</b> &nbsp; timestamp, gap</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Purge rows within the lookback or forecast horizon.</p><a href="https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins">Reference 1</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Reference 2</a> · <a href="#embargo">Permalink</a></div></details>
+<details id="empty_column" data-category="Quality"><summary><code>empty_column</code>
+<span>Entire column missing</span><small>Quality</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Repair the export or drop the feature.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#empty_column">Permalink</a></div></details>
+<details id="empty_row" data-category="Quality"><summary><code>empty_row</code>
+<span>All features missing</span><small>Quality</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Review failed joins and remove unusable records.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#empty_row">Permalink</a></div></details>
+<details id="exact" data-category="Overlap"><summary><code>exact</code>
+<span>Identical feature vectors across splits</span><small>Overlap</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Review sample provenance. Split duplicate families together if they share a source.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#exact">Permalink</a></div></details>
+<details id="extra_feature" data-category="Schema"><summary><code>extra_feature</code>
+<span>Test-only column</span><small>Schema</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Use the same fitted feature pipeline.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#extra_feature">Permalink</a></div></details>
+<details id="extreme_value" data-category="Distributions"><summary><code>extreme_value</code>
+<span>Beyond the three-IQR outer fences</span><small>Distributions</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Verify units and heavy tails before clipping.</p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html">Reference 1</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html">Reference 2</a> · <a href="#extreme_value">Permalink</a></div></details>
+<details id="false_positive_gap" data-category="Slices"><summary><code>false_positive_gap</code>
+<span>Subgroup false positive rate differs</span><small>Slices</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability, slices</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check denominator support, selection effects and uncertainty before acting.</p><a href="https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html">Reference 1</a> · <a href="#false_positive_gap">Permalink</a></div></details>
+<details id="fit_overlap" data-category="Provenance"><summary><code>fit_overlap</code>
+<span>Fit log contains holdout IDs</span><small>Provenance</small></summary><div>
+<p><b>Inputs</b> &nbsp; sample_id, policy.lineage.fit_ids</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Fit all learned transforms on training records only.</p><a href="https://scikit-learn.org/stable/common_pitfalls">Reference 1</a> · <a href="https://arxiv.org/abs/2207.07048">Reference 2</a> · <a href="#fit_overlap">Permalink</a></div></details>
+<details id="fit_unknown" data-category="Provenance"><summary><code>fit_unknown</code>
+<span>Fit log has unaccounted identifiers</span><small>Provenance</small></summary><div>
+<p><b>Inputs</b> &nbsp; sample_id, policy.lineage.fit_ids</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Trace external preprocessing inputs.</p><a href="https://scikit-learn.org/stable/common_pitfalls">Reference 1</a> · <a href="https://arxiv.org/abs/2207.07048">Reference 2</a> · <a href="#fit_unknown">Permalink</a></div></details>
+<details id="fold_state" data-category="Source"><summary><code>fold_state</code>
+<span>Fold iterations may share estimator state</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; A stateful estimator appears to persist across split iterations. Create or clone a fresh estimator per fold.</p><a href="https://scikit-learn.org/stable/glossary.html">Reference 1</a> · <a href="#fold_state">Permalink</a></div></details>
+<details id="foreign_key" data-category="Relationships"><summary><code>foreign_key</code>
+<span>Unknown reference key</span><small>Relationships</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.references</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Refresh the lookup table and inspect orphan rows.</p><a href="https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/">Reference 1</a> · <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html">Reference 2</a> · <a href="#foreign_key">Permalink</a></div></details>
+<details id="format" data-category="Contracts"><summary><code>format</code>
+<span>Value fails full pattern match</span><small>Contracts</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.columns</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Check the input format and leading zeros.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#format">Permalink</a></div></details>
+<details id="future_feature" data-category="Chronology"><summary><code>future_feature</code>
+<span>Feature recorded after prediction</span><small>Chronology</small></summary><div>
+<p><b>Inputs</b> &nbsp; timestamp, available_at</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Use point-in-time joins and enforce availability cutoffs.</p><a href="https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins">Reference 1</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Reference 2</a> · <a href="#future_feature">Permalink</a></div></details>
+<details id="future_join" data-category="Source"><summary><code>future_join</code>
+<span>An as-of join can match a future event</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Check point-in-time availability. Forward or nearest joins may retrieve future records.</p><a href="https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins">Reference 1</a> · <a href="#future_join">Permalink</a></div></details>
+<details id="future_shift" data-category="Source"><summary><code>future_shift</code>
+<span>A negative row shift reads future observations</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Negative shift accesses future rows. Verify it constructs a label or exclude it from predictors.</p><a href="https://scikit-learn.org/dev/auto_examples/applications/plot_time_series_lagged_features.html">Reference 1</a> · <a href="#future_shift">Permalink</a></div></details>
+<details id="group_dominance" data-category="Groups"><summary><code>group_dominance</code>
+<span>One entity contributes at least half the rows</span><small>Groups</small></summary><div>
+<p><b>Inputs</b> &nbsp; group</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Compare macro averages across entities.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">Reference 1</a> · <a href="#group_dominance">Permalink</a></div></details>
+<details id="group_overlap" data-category="Identity"><summary><code>group_overlap</code>
+<span>Shared entities across splits</span><small>Identity</small></summary><div>
+<p><b>Inputs</b> &nbsp; group</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Use GroupShuffleSplit or GroupKFold for unseen-entity evaluation.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">Reference 1</a> · <a href="#group_overlap">Permalink</a></div></details>
+<details id="hard_auc" data-category="Source"><summary><code>hard_auc</code>
+<span>ROC AUC receives discrete decisions</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Pass ranking scores or positive-class probabilities to ROC AUC.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html">Reference 1</a> · <a href="#hard_auc">Permalink</a></div></details>
+<details id="holdout_fit" data-category="Source"><summary><code>holdout_fit</code>
+<span>A held-out partition is passed to fitting</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; A split output reserved for evaluation reaches fit. Train on the development partition and transform held-out rows without refitting.</p><a href="https://scikit-learn.org/stable/common_pitfalls">Reference 1</a> · <a href="#holdout_fit">Permalink</a></div></details>
+<details id="holdout_monitor" data-category="Source"><summary><code>holdout_monitor</code>
+<span>A held-out partition is used for model monitoring</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Check whether the split used for monitoring determines early stopping. Keep a separate final evaluation set.</p><a href="https://xgboost.readthedocs.io/en/latest/python/python_api.html">Reference 1</a> · <a href="#holdout_monitor">Permalink</a></div></details>
+<details id="holdout_resample" data-category="Source"><summary><code>holdout_resample</code>
+<span>Sampling is applied to evaluation rows</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Sampling changes the evaluation population. Restrict resampling to training folds.</p><a href="https://imbalanced-learn.org/dev/common_pitfalls">Reference 1</a> · <a href="#holdout_resample">Permalink</a></div></details>
+<details id="holdout_reuse" data-category="Provenance"><summary><code>holdout_reuse</code>
+<span>Holdout used for tuning</span><small>Provenance</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.lineage</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Use a fresh evaluation set.</p><a href="https://scikit-learn.org/stable/common_pitfalls">Reference 1</a> · <a href="https://arxiv.org/abs/2207.07048">Reference 2</a> · <a href="#holdout_reuse">Permalink</a></div></details>
+<details id="holdout_tuning" data-category="Source"><summary><code>holdout_tuning</code>
+<span>Held-out observations enter hyperparameter search</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Search consumes held-out observations. Tune inside development data and reserve an untouched test set.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV">Reference 1</a> · <a href="#holdout_tuning">Permalink</a></div></details>
+<details id="id_overlap" data-category="Identity"><summary><code>id_overlap</code>
+<span>Sample IDs repeated across splits</span><small>Identity</small></summary><div>
+<p><b>Inputs</b> &nbsp; sample_id</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Rebuild partitions using unique sample keys.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">Reference 1</a> · <a href="#id_overlap">Permalink</a></div></details>
+<details id="identifier" data-category="Schema"><summary><code>identifier</code>
+<span>Possible row identifier</span><small>Schema</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Exclude raw keys and split by entity.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#identifier">Permalink</a></div></details>
+<details id="image_invalid" data-category="Images"><summary><code>image_invalid</code>
+<span>Image cannot be decoded</span><small>Images</small></summary><div>
+<p><b>Inputs</b> &nbsp; audit_images</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Check file paths and recover corrupted originals.</p><a href="https://pillow.readthedocs.io/en/stable/reference/Image.html">Reference 1</a> · <a href="#image_invalid">Permalink</a></div></details>
+<details id="image_mode" data-category="Images"><summary><code>image_mode</code>
+<span>Unseen image mode</span><small>Images</small></summary><div>
+<p><b>Inputs</b> &nbsp; audit_images</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Apply consistent color conversion.</p><a href="https://pillow.readthedocs.io/en/stable/reference/Image.html">Reference 1</a> · <a href="#image_mode">Permalink</a></div></details>
+<details id="image_near" data-category="Images"><summary><code>image_near</code>
+<span>Similar image fingerprints across splits</span><small>Images</small></summary><div>
+<p><b>Inputs</b> &nbsp; audit_images</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Keep crops, resizes and augmentations with the source image.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#image_near">Permalink</a></div></details>
+<details id="image_pixels" data-category="Images"><summary><code>image_pixels</code>
+<span>Matching oriented RGB pixels</span><small>Images</small></summary><div>
+<p><b>Inputs</b> &nbsp; audit_images</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Group identical decoded images together.</p><a href="https://pillow.readthedocs.io/en/stable/reference/Image.html">Reference 1</a> · <a href="#image_pixels">Permalink</a></div></details>
+<details id="image_small" data-category="Images"><summary><code>image_small</code>
+<span>Image side shorter than 32 pixels</span><small>Images</small></summary><div>
+<p><b>Inputs</b> &nbsp; audit_images</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Verify expected resolution and thumbnail selection.</p><a href="https://pillow.readthedocs.io/en/stable/reference/Image.html">Reference 1</a> · <a href="#image_small">Permalink</a></div></details>
+<details id="image_uniform" data-category="Images"><summary><code>image_uniform</code>
+<span>Very low grayscale entropy</span><small>Images</small></summary><div>
+<p><b>Inputs</b> &nbsp; audit_images</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect blank captures and rendering failures.</p><a href="https://pillow.readthedocs.io/en/stable/reference/Image.html">Reference 1</a> · <a href="#image_uniform">Permalink</a></div></details>
+<details id="imbalance" data-category="Labels"><summary><code>imbalance</code>
+<span>One class dominates training</span><small>Labels</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Report per-class recall and compare a majority baseline.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#imbalance">Permalink</a></div></details>
+<details id="in_sample_encoding" data-category="Source"><summary><code>in_sample_encoding</code>
+<span>A target encoder transforms its fitting rows</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Check whether target encoding uses the same rows to fit and transform. Use cross-fitting.</p><a href="https://scikit-learn.org/stable/auto_examples/preprocessing/plot_target_encoder_cross_val.html">Reference 1</a> · <a href="#in_sample_encoding">Permalink</a></div></details>
+<details id="infinite" data-category="Quality"><summary><code>infinite</code>
+<span>Infinite values</span><small>Quality</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Guard division and log transforms.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#infinite">Permalink</a></div></details>
+<details id="invalid_coordinate" data-category="Geography"><summary><code>invalid_coordinate</code>
+<span>Coordinates missing or out of bounds</span><small>Geography</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.geo</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check latitude and longitude order and use decimal degrees.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.haversine_distances.html">Reference 1</a> · <a href="#invalid_coordinate">Permalink</a></div></details>
+<details id="invalid_probability" data-category="Predictions"><summary><code>invalid_probability</code>
+<span>Invalid binary probability</span><small>Predictions</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Provide finite probabilities between zero and one.</p><a href="https://scikit-learn.org/stable/modules/calibration">Reference 1</a> · <a href="https://scikit-learn.org/dev/modules/generated/sklearn.dummy.DummyClassifier.html">Reference 2</a> · <a href="#invalid_probability">Permalink</a></div></details>
+<details id="invalid_time" data-category="Chronology"><summary><code>invalid_time</code>
+<span>Missing or invalid times</span><small>Chronology</small></summary><div>
+<p><b>Inputs</b> &nbsp; timestamp</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Supply ISO timestamps with explicit offsets.</p><a href="https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins">Reference 1</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Reference 2</a> · <a href="#invalid_time">Permalink</a></div></details>
+<details id="invalid_weight" data-category="Weights"><summary><code>invalid_weight</code>
+<span>Missing, negative or infinite weight</span><small>Weights</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.weight</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Repair weight calculations before fitting.</p><a href="../CHECKS.md">Design notes</a> · <a href="#invalid_weight">Permalink</a></div></details>
+<details id="irregular_time" data-category="Sampling"><summary><code>irregular_time</code>
+<span>Uneven intervals between distinct timestamps</span><small>Sampling</small></summary><div>
+<p><b>Inputs</b> &nbsp; timestamp</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Use duration-based windows for comparable horizons.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Reference 1</a> · <a href="#irregular_time">Permalink</a></div></details>
+<details id="isolation_outlier" data-category="Models"><summary><code>isolation_outlier</code>
+<span>Novel numeric combinations</span><small>Models</small></summary><div>
+<p><b>Inputs</b> &nbsp; probes</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Review extreme rows and score sensitivity to unusual records.</p><a href="https://arxiv.org/abs/1610.06545">Reference 1</a> · <a href="https://scikit-learn.org/dev/modules/outlier_detection.html">Reference 2</a> · <a href="https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html">Reference 3</a> · <a href="#isolation_outlier">Permalink</a></div></details>
+<details id="js_distance" data-category="Distributions"><summary><code>js_distance</code>
+<span>Category Jensen-Shannon distance is high</span><small>Distributions</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Review changes to the category mix.</p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html">Reference 1</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html">Reference 2</a> · <a href="#js_distance">Permalink</a></div></details>
+<details id="key_overlap" data-category="Relationships"><summary><code>key_overlap</code>
+<span>Compound keys cross splits</span><small>Relationships</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.keys</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Partition by the complete composite identifier.</p><a href="https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/">Reference 1</a> · <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html">Reference 2</a> · <a href="#key_overlap">Permalink</a></div></details>
+<details id="kind" data-category="Contracts"><summary><code>kind</code>
+<span>Unexpected logical type</span><small>Contracts</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.columns</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Parse the field with an explicit dtype.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#kind">Permalink</a></div></details>
+<details id="label_shift" data-category="Labels"><summary><code>label_shift</code>
+<span>Class proportions differ</span><small>Labels</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect sampling and report class-conditional metrics.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#label_shift">Permalink</a></div></details>
+<details id="label_type" data-category="Outcomes"><summary><code>label_type</code>
+<span>Numeric and nonnumeric label representations differ</span><small>Outcomes</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Align label codecs before evaluation.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#label_type">Permalink</a></div></details>
+<details id="label_window" data-category="Chronology"><summary><code>label_window</code>
+<span>Training outcomes unavailable before test starts</span><small>Chronology</small></summary><div>
+<p><b>Inputs</b> &nbsp; timestamp, label_time</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Use only labels known before the holdout begins.</p><a href="https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins">Reference 1</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Reference 2</a> · <a href="#label_window">Permalink</a></div></details>
+<details id="length" data-category="Contracts"><summary><code>length</code>
+<span>Unexpected text length</span><small>Contracts</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.columns</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Check fixed-width parsing and truncation.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#length">Permalink</a></div></details>
+<details id="length_shift" data-category="Categories"><summary><code>length_shift</code>
+<span>Median text width changed substantially</span><small>Categories</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check truncation and serialization.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#length_shift">Permalink</a></div></details>
+<details id="lost_category" data-category="Categories"><summary><code>lost_category</code>
+<span>Training categories missing in test</span><small>Categories</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Check whether key segments are evaluated.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#lost_category">Permalink</a></div></details>
+<details id="mapping" data-category="Proxies"><summary><code>mapping</code>
+<span>Repeated values determine the label</span><small>Proxies</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Verify availability at prediction time. Fit target encoders out of fold.</p><a href="https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html">Reference 1</a> · <a href="#mapping">Permalink</a></div></details>
+<details id="minority_category" data-category="Categories"><summary><code>minority_category</code>
+<span>Singleton categories</span><small>Categories</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Inspect typos and handle rare levels in each training fold.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#minority_category">Permalink</a></div></details>
+<details id="missing_feature" data-category="Schema"><summary><code>missing_feature</code>
+<span>Training feature missing in test</span><small>Schema</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Align feature schemas before evaluation.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#missing_feature">Permalink</a></div></details>
+<details id="missing_group" data-category="Identity"><summary><code>missing_group</code>
+<span>Unknown group membership</span><small>Identity</small></summary><div>
+<p><b>Inputs</b> &nbsp; group</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Resolve missing identities before splitting.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">Reference 1</a> · <a href="#missing_group">Permalink</a></div></details>
+<details id="missing_id" data-category="Identity"><summary><code>missing_id</code>
+<span>Missing sample ID</span><small>Identity</small></summary><div>
+<p><b>Inputs</b> &nbsp; sample_id</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Repair missing keys before linking records.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">Reference 1</a> · <a href="#missing_id">Permalink</a></div></details>
+<details id="missing_proxy" data-category="Proxies"><summary><code>missing_proxy</code>
+<span>Missingness determines the label</span><small>Proxies</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect outcome-dependent collection before imputing.</p><a href="https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html">Reference 1</a> · <a href="#missing_proxy">Permalink</a></div></details>
+<details id="missing_shift" data-category="Drift"><summary><code>missing_shift</code>
+<span>Missingness differs by at least 20 percentage points</span><small>Drift</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Compare collection and imputation pipelines.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#missing_shift">Permalink</a></div></details>
+<details id="missing_slice" data-category="Slices"><summary><code>missing_slice</code>
+<span>Unknown subgroup</span><small>Slices</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability, slices</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check who is missing from subgroup comparisons.</p><a href="https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html">Reference 1</a> · <a href="#missing_slice">Permalink</a></div></details>
+<details id="missing_target" data-category="Labels"><summary><code>missing_target</code>
+<span>Labels missing</span><small>Labels</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Exclude unlabelled rows from supervised scoring.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#missing_target">Permalink</a></div></details>
+<details id="mixed_numeric" data-category="Parsing"><summary><code>mixed_numeric</code>
+<span>Numeric and nonnumeric strings coexist</span><small>Parsing</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Check decimal conventions and enforce a declared type.</p><a href="https://docs.deepchecks.com/dev/tabular/auto_checks/data_integrity/plot_mixed_nulls.html">Reference 1</a> · <a href="#mixed_numeric">Permalink</a></div></details>
+<details id="near" data-category="Overlap"><summary><code>near</code>
+<span>Nearby numeric vectors across splits</span><small>Overlap</small></summary><div>
+<p><b>Inputs</b> &nbsp; near</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect nearest neighbours and group related measurements before splitting.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#near">Permalink</a></div></details>
+<details id="new_class" data-category="Labels"><summary><code>new_class</code>
+<span>Untrained classes in evaluation</span><small>Labels</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Review label vocabulary and split coverage.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#new_class">Permalink</a></div></details>
+<details id="nonfinite_label" data-category="Outcomes"><summary><code>nonfinite_label</code>
+<span>Infinite outcome</span><small>Outcomes</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Correct invalid label arithmetic before scoring.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#nonfinite_label">Permalink</a></div></details>
+<details id="normalized" data-category="Overlap"><summary><code>normalized</code>
+<span>Feature rows match after text normalization</span><small>Overlap</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Canonicalize whitespace, Unicode and case before deduplication.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#normalized">Permalink</a></div></details>
+<details id="null_token" data-category="Parsing"><summary><code>null_token</code>
+<span>Possible textual null token</span><small>Parsing</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Define domain-specific missing markers on import.</p><a href="https://docs.deepchecks.com/dev/tabular/auto_checks/data_integrity/plot_mixed_nulls.html">Reference 1</a> · <a href="#null_token">Permalink</a></div></details>
+<details id="numeric_shift" data-category="Drift"><summary><code>numeric_shift</code>
+<span>Numeric distributions differ</span><small>Drift</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Compare quantiles and evaluate performance by cohort.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#numeric_shift">Permalink</a></div></details>
+<details id="order" data-category="Schema"><summary><code>order</code>
+<span>Feature order differs</span><small>Schema</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Select by column name before converting to arrays.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#order">Permalink</a></div></details>
+<details id="ordered_pair" data-category="Relationships"><summary><code>ordered_pair</code>
+<span>Left column exceeds right column</span><small>Relationships</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.ordered</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Check interval endpoints and units.</p><a href="https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/">Reference 1</a> · <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html">Reference 2</a> · <a href="#ordered_pair">Permalink</a></div></details>
+<details id="out_of_range" data-category="Drift"><summary><code>out_of_range</code>
+<span>At least 10% of test values outside train range</span><small>Drift</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Check units and test extrapolation behaviour.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#out_of_range">Permalink</a></div></details>
+<details id="padding" data-category="Parsing"><summary><code>padding</code>
+<span>Leading or trailing whitespace</span><small>Parsing</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Trim nonsemantic padding before joins.</p><a href="https://docs.deepchecks.com/dev/tabular/auto_checks/data_integrity/plot_mixed_nulls.html">Reference 1</a> · <a href="#padding">Permalink</a></div></details>
+<details id="partial_match" data-category="Overlap"><summary><code>partial_match</code>
+<span>Match on shared features only</span><small>Overlap</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Review sample provenance. Split duplicate families together if they share a source.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#partial_match">Permalink</a></div></details>
+<details id="pre_cv_fit" data-category="Source"><summary><code>pre_cv_fit</code>
+<span>A learned transformation precedes cross-validation</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Fit transformations, samplers and selectors inside each CV training fold. Pass a pipeline to validation or search.</p><a href="https://scikit-learn.org/stable/common_pitfalls">Reference 1</a> · <a href="#pre_cv_fit">Permalink</a></div></details>
+<details id="pre_split_fit" data-category="Source"><summary><code>pre_split_fit</code>
+<span>A fitted transformation feeds a later split</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Fit learned transforms inside the training pipeline. Verify which rows informed the transform.</p><a href="https://scikit-learn.org/stable/common_pitfalls">Reference 1</a> · <a href="#pre_split_fit">Permalink</a></div></details>
+<details id="pre_split_resample" data-category="Source"><summary><code>pre_split_resample</code>
+<span>Sampling precedes partitioning</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Resample training partitions only. Preserve the holdout population.</p><a href="https://imbalanced-learn.org/dev/common_pitfalls">Reference 1</a> · <a href="#pre_split_resample">Permalink</a></div></details>
+<details id="pre_split_resampling" data-category="Provenance"><summary><code>pre_split_resampling</code>
+<span>Resampling before splitting declared</span><small>Provenance</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.lineage</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Resample only inside each training fold.</p><a href="https://scikit-learn.org/stable/common_pitfalls">Reference 1</a> · <a href="https://arxiv.org/abs/2207.07048">Reference 2</a> · <a href="#pre_split_resampling">Permalink</a></div></details>
+<details id="pre_split_selection" data-category="Source"><summary><code>pre_split_selection</code>
+<span>Feature selection or projection precedes a split</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Repeat selection or dimensionality reduction inside each training fold.</p><a href="https://scikit-learn.org/stable/common_pitfalls">Reference 1</a> · <a href="#pre_split_selection">Permalink</a></div></details>
+<details id="prediction_collapse" data-category="Predictions"><summary><code>prediction_collapse</code>
+<span>Only one decision at threshold 0.5</span><small>Predictions</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check thresholds, class skew and score scaling.</p><a href="https://scikit-learn.org/stable/modules/calibration">Reference 1</a> · <a href="https://scikit-learn.org/dev/modules/generated/sklearn.dummy.DummyClassifier.html">Reference 2</a> · <a href="#prediction_collapse">Permalink</a></div></details>
+<details id="rank_proxy" data-category="Dependence"><summary><code>rank_proxy</code>
+<span>Almost monotonic target relationship</span><small>Dependence</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check whether the feature ranks or transforms labels.</p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html">Reference 1</a> · <a href="#rank_proxy">Permalink</a></div></details>
+<details id="rare_class" data-category="Labels"><summary><code>rare_class</code>
+<span>Fewer than five training examples for a class</span><small>Labels</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Check fold support before stratifying.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#rare_class">Permalink</a></div></details>
+<details id="recall_gap" data-category="Slices"><summary><code>recall_gap</code>
+<span>Subgroup recall differs</span><small>Slices</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability, slices</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check denominator support, selection effects and uncertainty before acting.</p><a href="https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html">Reference 1</a> · <a href="#recall_gap">Permalink</a></div></details>
+<details id="redundant_numeric" data-category="Dependence"><summary><code>redundant_numeric</code>
+<span>Nearly linear feature pair</span><small>Dependence</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Ablate redundant channels and check conditioning.</p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html">Reference 1</a> · <a href="#redundant_numeric">Permalink</a></div></details>
+<details id="regression_shift" data-category="Outcomes"><summary><code>regression_shift</code>
+<span>Regression label distribution changed</span><small>Outcomes</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect error by target quantile.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#regression_shift">Permalink</a></div></details>
+<details id="repeated_time" data-category="Sampling"><summary><code>repeated_time</code>
+<span>Tied timestamps</span><small>Sampling</small></summary><div>
+<p><b>Inputs</b> &nbsp; timestamp</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Keep tied events together in chronological splits.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Reference 1</a> · <a href="#repeated_time">Permalink</a></div></details>
+<details id="required_column" data-category="Contracts"><summary><code>required_column</code>
+<span>Declared column absent</span><small>Contracts</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.columns</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Restore the column or revise the contract.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#required_column">Permalink</a></div></details>
+<details id="required_value" data-category="Contracts"><summary><code>required_value</code>
+<span>Required value missing</span><small>Contracts</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.columns</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Restore missing records before joining.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#required_value">Permalink</a></div></details>
+<details id="reversed_metric" data-category="Source"><summary><code>reversed_metric</code>
+<span>A predicted value occupies the observed-label argument</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Predictions appear in the ground-truth position. Pass observed outcomes first and verify class conventions.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html">Reference 1</a> · <a href="#reversed_metric">Permalink</a></div></details>
+<details id="row_count" data-category="Relationships"><summary><code>row_count</code>
+<span>Partition size outside contract</span><small>Relationships</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.rows</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Check partition filters and load completion.</p><a href="https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/">Reference 1</a> · <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html">Reference 2</a> · <a href="#row_count">Permalink</a></div></details>
+<details id="row_sum" data-category="Relationships"><summary><code>row_sum</code>
+<span>Row sum differs from declared total</span><small>Relationships</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.sums</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Inspect missing components and normalization.</p><a href="https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/">Reference 1</a> · <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html">Reference 2</a> · <a href="#row_sum">Permalink</a></div></details>
+<details id="scale_shift" data-category="Distributions"><summary><code>scale_shift</code>
+<span>Test/train standard deviation ratio changed</span><small>Distributions</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check unit conversion and clipping.</p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html">Reference 1</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html">Reference 2</a> · <a href="#scale_shift">Permalink</a></div></details>
+<details id="selection_gap" data-category="Slices"><summary><code>selection_gap</code>
+<span>Subgroup selection rate differs</span><small>Slices</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability, slices</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check denominator support, selection effects and uncertainty before acting.</p><a href="https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html">Reference 1</a> · <a href="#selection_gap">Permalink</a></div></details>
+<details id="single_feature" data-category="Models"><summary><code>single_feature</code>
+<span>One feature predicts almost all classes correctly</span><small>Models</small></summary><div>
+<p><b>Inputs</b> &nbsp; probes, target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Audit feature creation time and evaluate without this input.</p><a href="https://arxiv.org/abs/1610.06545">Reference 1</a> · <a href="https://scikit-learn.org/dev/modules/outlier_detection.html">Reference 2</a> · <a href="https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html">Reference 3</a> · <a href="#single_feature">Permalink</a></div></details>
+<details id="single_target" data-category="Labels"><summary><code>single_target</code>
+<span>Insufficient target variation</span><small>Labels</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect labels and split composition.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#single_target">Permalink</a></div></details>
+<details id="small_slice" data-category="Slices"><summary><code>small_slice</code>
+<span>Group has fewer than 20 scored examples</span><small>Slices</small></summary><div>
+<p><b>Inputs</b> &nbsp; target, probability, slices</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Collect more examples and report uncertainty.</p><a href="https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html">Reference 1</a> · <a href="#small_slice">Permalink</a></div></details>
+<details id="sparse" data-category="Quality"><summary><code>sparse</code>
+<span>At least half missing</span><small>Quality</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Inspect how this field is collected.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#sparse">Permalink</a></div></details>
+<details id="spatial_overlap" data-category="Geography"><summary><code>spatial_overlap</code>
+<span>Nearby training locations</span><small>Geography</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.geo</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Separate geographic blocks with a buffer.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.haversine_distances.html">Reference 1</a> · <a href="#spatial_overlap">Permalink</a></div></details>
+<details id="target_copy" data-category="Proxies"><summary><code>target_copy</code>
+<span>Feature equals target on observed pairs</span><small>Proxies</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Remove label copies and audit upstream joins.</p><a href="https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html">Reference 1</a> · <a href="#target_copy">Permalink</a></div></details>
+<details id="target_encoding" data-category="Provenance"><summary><code>target_encoding</code>
+<span>In-sample target encoding declared</span><small>Provenance</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.lineage</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Cross-fit encoders within training folds.</p><a href="https://scikit-learn.org/stable/common_pitfalls">Reference 1</a> · <a href="https://arxiv.org/abs/2207.07048">Reference 2</a> · <a href="#target_encoding">Permalink</a></div></details>
+<details id="test_duplicates" data-category="Repetition"><summary><code>test_duplicates</code>
+<span>Repeated feature vectors within split</span><small>Repetition</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check sampling weights and accidental repeated imports.</p><a href="https://arxiv.org/abs/2207.07048">Reference 1</a> · <a href="#test_duplicates">Permalink</a></div></details>
+<details id="text_near" data-category="Text"><summary><code>text_near</code>
+<span>Very similar character n-grams</span><small>Text</small></summary><div>
+<p><b>Inputs</b> &nbsp; text</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Review shared templates and group edited versions together.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html">Reference 1</a> · <a href="#text_near">Permalink</a></div></details>
+<details id="time_overlap" data-category="Chronology"><summary><code>time_overlap</code>
+<span>Training samples at or after first test prediction</span><small>Chronology</small></summary><div>
+<p><b>Inputs</b> &nbsp; timestamp</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Split chronologically and keep equal timestamps together.</p><a href="https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins">Reference 1</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Reference 2</a> · <a href="#time_overlap">Permalink</a></div></details>
+<details id="time_reversal" data-category="Sampling"><summary><code>time_reversal</code>
+<span>Time decreases in row order</span><small>Sampling</small></summary><div>
+<p><b>Inputs</b> &nbsp; timestamp</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Sort before positional time validation.</p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Reference 1</a> · <a href="#time_reversal">Permalink</a></div></details>
+<details id="train_duplicates" data-category="Repetition"><summary><code>train_duplicates</code>
+<span>Repeated feature vectors within split</span><small>Repetition</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Check sampling weights and accidental repeated imports.</p><a href="https://arxiv.org/abs/2207.07048">Reference 1</a> · <a href="#train_duplicates">Permalink</a></div></details>
+<details id="train_metric" data-category="Source"><summary><code>train_metric</code>
+<span>In-sample predictions feed a performance metric</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Predictions on training inputs feed an evaluation metric. Verify the claim using out-of-fold or independent predictions.</p><a href="https://scikit-learn.org/stable/modules/cross_validation">Reference 1</a> · <a href="#train_metric">Permalink</a></div></details>
+<details id="train_score" data-category="Source"><summary><code>train_score</code>
+<span>Estimator scoring reuses its fitting input</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Scoring uses the training expression. Label this as train performance and score independent data.</p><a href="https://scikit-learn.org/stable/modules/cross_validation">Reference 1</a> · <a href="#train_score">Permalink</a></div></details>
+<details id="type_change" data-category="Schema"><summary><code>type_change</code>
+<span>Numeric type differs across splits</span><small>Schema</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Declare a common schema when loading.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#type_change">Permalink</a></div></details>
+<details id="unicode_variant" data-category="Parsing"><summary><code>unicode_variant</code>
+<span>Compatibility normalization changes text</span><small>Parsing</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Review Unicode normalization for lookup keys.</p><a href="https://docs.deepchecks.com/dev/tabular/auto_checks/data_integrity/plot_mixed_nulls.html">Reference 1</a> · <a href="#unicode_variant">Permalink</a></div></details>
+<details id="unique" data-category="Contracts"><summary><code>unique</code>
+<span>Field must be unique</span><small>Contracts</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.columns</p><p><b>Priority</b> &nbsp; critical</p>
+<p><b>Next step</b> &nbsp; Review repeated keys and join cardinality.</p><a href="https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html">Reference 1</a> · <a href="#unique">Permalink</a></div></details>
+<details id="unseeded_split" data-category="Source"><summary><code>unseeded_split</code>
+<span>A shuffled split lacks an explicit random state</span><small>Source</small></summary><div>
+<p><b>Inputs</b> &nbsp; scan</p><p><b>Priority</b> &nbsp; review</p>
+<p><b>Next step</b> &nbsp; Record the random state or save split assignments for reproducibility.</p><a href="https://scikit-learn.org/stable/modules/cross_validation">Reference 1</a> · <a href="#unseeded_split">Permalink</a></div></details>
+<details id="unseen" data-category="Drift"><summary><code>unseen</code>
+<span>Categories absent from training</span><small>Drift</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Handle unknown values in the fitted encoder.</p><a href="https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic">Reference 1</a> · <a href="#unseen">Permalink</a></div></details>
+<details id="wasserstein" data-category="Distributions"><summary><code>wasserstein</code>
+<span>Transport distance exceeds training scale threshold</span><small>Distributions</small></summary><div>
+<p><b>Inputs</b> &nbsp; Standard audit, subject to schema and sample size</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Compare feature quantiles by source.</p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html">Reference 1</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html">Reference 2</a> · <a href="#wasserstein">Permalink</a></div></details>
+<details id="within_conflict" data-category="Outcomes"><summary><code>within_conflict</code>
+<span>Different outcomes for identical inputs</span><small>Outcomes</small></summary><div>
+<p><b>Inputs</b> &nbsp; target</p><p><b>Priority</b> &nbsp; warning</p>
+<p><b>Next step</b> &nbsp; Review annotation history and omitted context.</p><a href="https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html">Reference 1</a> · <a href="#within_conflict">Permalink</a></div></details>
+<details id="zero_weight" data-category="Weights"><summary><code>zero_weight</code>
+<span>Samples have no weight</span><small>Weights</small></summary><div>
+<p><b>Inputs</b> &nbsp; policy.weight</p><p><b>Priority</b> &nbsp; info</p>
+<p><b>Next step</b> &nbsp; Verify intentional exclusions.</p><a href="../CHECKS.md">Design notes</a> · <a href="#zero_weight">Permalink</a></div></details></section>
+</main>
+<script>
+const q=document.querySelector('#query'),cat=document.querySelector('#category'),rows=[...document.querySelectorAll('details')];
+function filter(){
+ let n=0;
+ for(const row of rows){
+ row.hidden=!!((cat.value&&row.dataset.category!==cat.value)||!row.textContent.toLowerCase().includes(q.value.toLowerCase().trim()));
+ if(!row.hidden)n++;
+ }
+ document.querySelector('#status').textContent=n+' of '+rows.length+' entries · 122 data checks and 19 source diagnostics';
+}
+function jump(){
+ const hit=document.getElementById(location.hash.slice(1));
+ if(hit?.tagName==='DETAILS'){q.value=cat.value='';filter();hit.open=true;hit.scrollIntoView();}
+}
+document.querySelector('form').onsubmit=e=>e.preventDefault();
+q.oninput=cat.onchange=filter;window.onhashchange=jump;filter();jump();
+</script></body></html>

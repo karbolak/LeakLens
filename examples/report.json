@@ -1,0 +1,660 @@
+{
+  "train_rows": 4,
+  "test_rows": 3,
+  "features": [
+    "age",
+    "score",
+    "site"
+  ],
+  "findings": [
+    {
+      "code": "group_overlap",
+      "severity": "critical",
+      "description": "Shared entities across splits",
+      "action": "Choose a chronological cutoff. Evaluate only later entities absent from training. Recheck class support and label availability.",
+      "column": "subject",
+      "scope": "test",
+      "count": 1,
+      "positions": [
+        0
+      ],
+      "evidence": "",
+      "pairs": []
+    },
+    {
+      "code": "time_overlap",
+      "severity": "critical",
+      "description": "Training samples at or after first test prediction",
+      "action": "Choose a chronological cutoff. Evaluate only later entities absent from training. Recheck class support and label availability.",
+      "column": "visit",
+      "scope": "train",
+      "count": 1,
+      "positions": [
+        3
+      ],
+      "evidence": "",
+      "pairs": []
+    },
+    {
+      "code": "exact",
+      "severity": "warning",
+      "description": "Identical feature vectors across splits",
+      "action": "Review sample provenance. Split duplicate families together if they share a source.",
+      "column": "",
+      "scope": "test",
+      "count": 1,
+      "positions": [
+        0
+      ],
+      "evidence": "",
+      "pairs": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "code": "conflict",
+      "severity": "warning",
+      "description": "Matching features have different labels",
+      "action": "Check annotation consistency and missing explanatory features.",
+      "column": "label",
+      "scope": "test",
+      "count": 1,
+      "positions": [
+        0
+      ],
+      "evidence": "",
+      "pairs": []
+    },
+    {
+      "code": "normalized",
+      "severity": "warning",
+      "description": "Feature rows match after text normalization",
+      "action": "Canonicalize whitespace, Unicode and case before deduplication.",
+      "column": "",
+      "scope": "test",
+      "count": 1,
+      "positions": [
+        2
+      ],
+      "evidence": "",
+      "pairs": []
+    },
+    {
+      "code": "rare_class",
+      "severity": "info",
+      "description": "Fewer than five training examples for a class",
+      "action": "Check fold support before stratifying.",
+      "column": "label",
+      "scope": "train",
+      "count": null,
+      "positions": [],
+      "evidence": "",
+      "pairs": []
+    },
+    {
+      "code": "unseen",
+      "severity": "info",
+      "description": "Categories absent from training",
+      "action": "Handle unknown values in the fitted encoder.",
+      "column": "site",
+      "scope": "test",
+      "count": 2,
+      "positions": [
+        1,
+        2
+      ],
+      "evidence": "",
+      "pairs": []
+    },
+    {
+      "code": "irregular_time",
+      "severity": "info",
+      "description": "Uneven intervals between distinct timestamps",
+      "action": "Use duration-based windows for comparable horizons.",
+      "column": "visit",
+      "scope": "train",
+      "count": null,
+      "positions": [],
+      "evidence": "",
+      "pairs": []
+    },
+    {
+      "code": "irregular_time",
+      "severity": "info",
+      "description": "Uneven intervals between distinct timestamps",
+      "action": "Use duration-based windows for comparable horizons.",
+      "column": "visit",
+      "scope": "test",
+      "count": null,
+      "positions": [],
+      "evidence": "",
+      "pairs": []
+    }
+  ],
+  "checked": [
+    "absent_class",
+    "blank",
+    "category_alias",
+    "class_group_support",
+    "conflict",
+    "constant",
+    "control_char",
+    "duplicate_column",
+    "empty_column",
+    "empty_row",
+    "exact",
+    "extra_feature",
+    "group_overlap",
+    "identifier",
+    "imbalance",
+    "infinite",
+    "invalid_time",
+    "irregular_time",
+    "label_type",
+    "missing_feature",
+    "missing_group",
+    "missing_shift",
+    "missing_target",
+    "mixed_numeric",
+    "new_class",
+    "nonfinite_label",
+    "normalized",
+    "null_token",
+    "order",
+    "out_of_range",
+    "padding",
+    "rare_class",
+    "repeated_time",
+    "single_target",
+    "sparse",
+    "target_copy",
+    "test_duplicates",
+    "time_overlap",
+    "time_reversal",
+    "train_duplicates",
+    "type_change",
+    "unicode_variant",
+    "unseen",
+    "within_conflict"
+  ],
+  "notes": [
+    "Numeric near matches disabled. Set near to an RMS distance in training standard deviations."
+  ],
+  "metrics": {},
+  "coverage": [
+    [
+      "absent_class",
+      "train",
+      "label"
+    ],
+    [
+      "blank",
+      "test",
+      "site"
+    ],
+    [
+      "blank",
+      "train",
+      "site"
+    ],
+    [
+      "category_alias",
+      "test",
+      "site"
+    ],
+    [
+      "category_alias",
+      "train",
+      "site"
+    ],
+    [
+      "class_group_support",
+      "train",
+      "subject"
+    ],
+    [
+      "conflict",
+      "test",
+      "label"
+    ],
+    [
+      "constant",
+      "test",
+      "age"
+    ],
+    [
+      "constant",
+      "test",
+      "score"
+    ],
+    [
+      "constant",
+      "test",
+      "site"
+    ],
+    [
+      "constant",
+      "train",
+      "age"
+    ],
+    [
+      "constant",
+      "train",
+      "score"
+    ],
+    [
+      "constant",
+      "train",
+      "site"
+    ],
+    [
+      "control_char",
+      "test",
+      "site"
+    ],
+    [
+      "control_char",
+      "train",
+      "site"
+    ],
+    [
+      "empty_column",
+      "test",
+      "age"
+    ],
+    [
+      "empty_column",
+      "test",
+      "score"
+    ],
+    [
+      "empty_column",
+      "test",
+      "site"
+    ],
+    [
+      "empty_column",
+      "train",
+      "age"
+    ],
+    [
+      "empty_column",
+      "train",
+      "score"
+    ],
+    [
+      "empty_column",
+      "train",
+      "site"
+    ],
+    [
+      "empty_row",
+      "test",
+      ""
+    ],
+    [
+      "empty_row",
+      "train",
+      ""
+    ],
+    [
+      "exact",
+      "test",
+      ""
+    ],
+    [
+      "extra_feature",
+      "test",
+      "age"
+    ],
+    [
+      "extra_feature",
+      "test",
+      "label"
+    ],
+    [
+      "extra_feature",
+      "test",
+      "score"
+    ],
+    [
+      "extra_feature",
+      "test",
+      "site"
+    ],
+    [
+      "extra_feature",
+      "test",
+      "subject"
+    ],
+    [
+      "extra_feature",
+      "test",
+      "visit"
+    ],
+    [
+      "group_overlap",
+      "test",
+      "subject"
+    ],
+    [
+      "identifier",
+      "train",
+      "age"
+    ],
+    [
+      "identifier",
+      "train",
+      "score"
+    ],
+    [
+      "identifier",
+      "train",
+      "site"
+    ],
+    [
+      "imbalance",
+      "train",
+      "label"
+    ],
+    [
+      "infinite",
+      "test",
+      "age"
+    ],
+    [
+      "infinite",
+      "test",
+      "score"
+    ],
+    [
+      "infinite",
+      "train",
+      "age"
+    ],
+    [
+      "infinite",
+      "train",
+      "score"
+    ],
+    [
+      "invalid_time",
+      "test",
+      "visit"
+    ],
+    [
+      "invalid_time",
+      "train",
+      "visit"
+    ],
+    [
+      "irregular_time",
+      "test",
+      "visit"
+    ],
+    [
+      "irregular_time",
+      "train",
+      "visit"
+    ],
+    [
+      "label_type",
+      "both",
+      "label"
+    ],
+    [
+      "missing_feature",
+      "test",
+      "age"
+    ],
+    [
+      "missing_feature",
+      "test",
+      "score"
+    ],
+    [
+      "missing_feature",
+      "test",
+      "site"
+    ],
+    [
+      "missing_group",
+      "test",
+      "subject"
+    ],
+    [
+      "missing_group",
+      "train",
+      "subject"
+    ],
+    [
+      "missing_shift",
+      "both",
+      "age"
+    ],
+    [
+      "missing_shift",
+      "both",
+      "score"
+    ],
+    [
+      "missing_shift",
+      "both",
+      "site"
+    ],
+    [
+      "missing_target",
+      "test",
+      "label"
+    ],
+    [
+      "missing_target",
+      "train",
+      "label"
+    ],
+    [
+      "mixed_numeric",
+      "test",
+      "site"
+    ],
+    [
+      "mixed_numeric",
+      "train",
+      "site"
+    ],
+    [
+      "new_class",
+      "test",
+      "label"
+    ],
+    [
+      "nonfinite_label",
+      "test",
+      "label"
+    ],
+    [
+      "nonfinite_label",
+      "train",
+      "label"
+    ],
+    [
+      "normalized",
+      "test",
+      ""
+    ],
+    [
+      "null_token",
+      "test",
+      "site"
+    ],
+    [
+      "null_token",
+      "train",
+      "site"
+    ],
+    [
+      "order",
+      "both",
+      ""
+    ],
+    [
+      "out_of_range",
+      "test",
+      "age"
+    ],
+    [
+      "out_of_range",
+      "test",
+      "score"
+    ],
+    [
+      "padding",
+      "test",
+      "site"
+    ],
+    [
+      "padding",
+      "train",
+      "site"
+    ],
+    [
+      "rare_class",
+      "train",
+      "label"
+    ],
+    [
+      "repeated_time",
+      "test",
+      "visit"
+    ],
+    [
+      "repeated_time",
+      "train",
+      "visit"
+    ],
+    [
+      "single_target",
+      "test",
+      "label"
+    ],
+    [
+      "single_target",
+      "train",
+      "label"
+    ],
+    [
+      "sparse",
+      "test",
+      "age"
+    ],
+    [
+      "sparse",
+      "test",
+      "score"
+    ],
+    [
+      "sparse",
+      "test",
+      "site"
+    ],
+    [
+      "sparse",
+      "train",
+      "age"
+    ],
+    [
+      "sparse",
+      "train",
+      "score"
+    ],
+    [
+      "sparse",
+      "train",
+      "site"
+    ],
+    [
+      "target_copy",
+      "train",
+      "age"
+    ],
+    [
+      "target_copy",
+      "train",
+      "score"
+    ],
+    [
+      "target_copy",
+      "train",
+      "site"
+    ],
+    [
+      "test_duplicates",
+      "test",
+      ""
+    ],
+    [
+      "time_overlap",
+      "train",
+      "visit"
+    ],
+    [
+      "time_reversal",
+      "test",
+      "visit"
+    ],
+    [
+      "time_reversal",
+      "train",
+      "visit"
+    ],
+    [
+      "train_duplicates",
+      "train",
+      ""
+    ],
+    [
+      "type_change",
+      "both",
+      "age"
+    ],
+    [
+      "type_change",
+      "both",
+      "score"
+    ],
+    [
+      "type_change",
+      "both",
+      "site"
+    ],
+    [
+      "unicode_variant",
+      "test",
+      "site"
+    ],
+    [
+      "unicode_variant",
+      "train",
+      "site"
+    ],
+    [
+      "unseen",
+      "test",
+      "site"
+    ],
+    [
+      "within_conflict",
+      "test",
+      "label"
+    ],
+    [
+      "within_conflict",
+      "train",
+      "label"
+    ]
+  ],
+  "fail_on": "never"
+}

@@ -1,0 +1,1437 @@
+{
+  "absent_class": {
+    "action": "Ensure holdout supports class-specific metrics.",
+    "category": "Labels",
+    "description": "Training classes absent from evaluation",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "accuracy_gap": {
+    "action": "Check denominator support, selection effects and uncertainty before acting.",
+    "category": "Slices",
+    "description": "Subgroup accuracy differs",
+    "requires": [
+      "target",
+      "probability",
+      "slices"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html"
+    ]
+  },
+  "adversarial_shift": {
+    "action": "Inspect source metadata and compare representative subpopulations.",
+    "category": "Models",
+    "description": "Model distinguishes training and test rows",
+    "requires": [
+      "probes"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://arxiv.org/abs/1610.06545",
+      "https://scikit-learn.org/dev/modules/outlier_detection.html",
+      "https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html"
+    ]
+  },
+  "baseline_loss": {
+    "action": "Check class order and compare with a constant prediction.",
+    "category": "Predictions",
+    "description": "Brier loss worse than training prevalence",
+    "requires": [
+      "target",
+      "probability"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/calibration",
+      "https://scikit-learn.org/dev/modules/generated/sklearn.dummy.DummyClassifier.html"
+    ]
+  },
+  "blank": {
+    "action": "Standardise missing value markers.",
+    "category": "Quality",
+    "description": "Whitespace or empty strings",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "bounds": {
+    "action": "Check units and parsing against the schema.",
+    "category": "Contracts",
+    "description": "Outside declared inclusive bounds",
+    "requires": [
+      "policy.columns"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "calibration_gap": {
+    "action": "Inspect reliability curves and calibrate on separate validation data.",
+    "category": "Predictions",
+    "description": "Large ten-bin calibration error",
+    "requires": [
+      "target",
+      "probability"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/calibration",
+      "https://scikit-learn.org/dev/modules/generated/sklearn.dummy.DummyClassifier.html"
+    ]
+  },
+  "cardinality": {
+    "action": "Review grouping keys and category dictionary.",
+    "category": "Contracts",
+    "description": "Distinct count outside contract",
+    "requires": [
+      "policy.columns"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "cardinality_shift": {
+    "action": "Inspect category merging and key granularity.",
+    "category": "Categories",
+    "description": "Distinct count changed at least threefold",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "category_alias": {
+    "action": "Check category semantics before trimming and folding case.",
+    "category": "Quality",
+    "description": "Category spelling differs by case or padding",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "category_shift": {
+    "action": "Inspect split selection and cohort representation.",
+    "category": "Drift",
+    "description": "Category proportions differ",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "class_group_support": {
+    "action": "Acquire independent groups before grouped evaluation.",
+    "category": "Groups",
+    "description": "A class has fewer than two known groups",
+    "requires": [
+      "group",
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html"
+    ]
+  },
+  "completeness": {
+    "action": "Inspect missing source partitions.",
+    "category": "Contracts",
+    "description": "Coverage below declared minimum",
+    "requires": [
+      "policy.columns"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "compound_key": {
+    "action": "Repair key fields and one-to-many joins.",
+    "category": "Relationships",
+    "description": "Incomplete or repeated compound key",
+    "requires": [
+      "policy.keys"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/",
+      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html"
+    ]
+  },
+  "confident_error": {
+    "action": "Review annotations and feature availability. Retain the original label until adjudicated.",
+    "category": "Predictions",
+    "description": "High-confidence disagreement",
+    "requires": [
+      "target",
+      "probability"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/calibration",
+      "https://scikit-learn.org/dev/modules/generated/sklearn.dummy.DummyClassifier.html"
+    ]
+  },
+  "conflict": {
+    "action": "Check annotation consistency and missing explanatory features.",
+    "category": "Repetition",
+    "description": "Matching features have different labels",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://arxiv.org/abs/2207.07048"
+    ]
+  },
+  "constant": {
+    "action": "Review variance and any informative missingness.",
+    "category": "Quality",
+    "description": "Single observed value",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "control_char": {
+    "action": "Inspect encoding and clean unintended controls.",
+    "category": "Parsing",
+    "description": "Hidden control or zero-width characters",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://docs.deepchecks.com/dev/tabular/auto_checks/data_integrity/plot_mixed_nulls.html"
+    ]
+  },
+  "correlation": {
+    "action": "Check for transformed labels and run an ablation.",
+    "category": "Proxies",
+    "description": "Nearly linear relationship with target",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html"
+    ]
+  },
+  "cv_overlap": {
+    "action": "Repair the splitter before fitting.",
+    "category": "Validation",
+    "description": "Fold trains on validation positions",
+    "requires": [
+      "audit_cv"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html"
+    ]
+  },
+  "cv_repeated_index": {
+    "action": "Check bootstrap sampling and score weighting.",
+    "category": "Validation",
+    "description": "Repeated fold positions",
+    "requires": [
+      "audit_cv"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html"
+    ]
+  },
+  "dependency_shift": {
+    "action": "Inspect alignment, joins and unit signs.",
+    "category": "Dependence",
+    "description": "Pairwise correlation changed sharply",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html"
+    ]
+  },
+  "domain": {
+    "action": "Map aliases to approved categories.",
+    "category": "Contracts",
+    "description": "Outside allowed vocabulary",
+    "requires": [
+      "policy.columns"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "dominant_value": {
+    "action": "Check fallback defaults and ablate near constants.",
+    "category": "Categories",
+    "description": "One value covers at least 98% of observations",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "duplicate_column": {
+    "action": "Remove redundant features.",
+    "category": "Schema",
+    "description": "Identical to another training column",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "duplicate_id": {
+    "action": "Check join cardinality and sample granularity.",
+    "category": "Identity",
+    "description": "Repeated sample ID",
+    "requires": [
+      "sample_id"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html"
+    ]
+  },
+  "early_label": {
+    "action": "Verify temporal joins and definition of label time.",
+    "category": "Chronology",
+    "description": "Outcome timestamp precedes prediction",
+    "requires": [
+      "timestamp",
+      "label_time"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ]
+  },
+  "effective_sample": {
+    "action": "Inspect extreme weights and sampling bias.",
+    "category": "Weights",
+    "description": "Effective sample size below half the rows",
+    "requires": [
+      "policy.weight"
+    ],
+    "severity": "warning or critical when all weights are zero",
+    "sources": []
+  },
+  "embargo": {
+    "action": "Purge rows within the lookback or forecast horizon.",
+    "category": "Chronology",
+    "description": "Training rows inside requested gap",
+    "requires": [
+      "timestamp",
+      "gap"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ]
+  },
+  "empty_column": {
+    "action": "Repair the export or drop the feature.",
+    "category": "Quality",
+    "description": "Entire column missing",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "empty_row": {
+    "action": "Review failed joins and remove unusable records.",
+    "category": "Quality",
+    "description": "All features missing",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "exact": {
+    "action": "Review sample provenance. Split duplicate families together if they share a source.",
+    "category": "Overlap",
+    "description": "Identical feature vectors across splits",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "extra_feature": {
+    "action": "Use the same fitted feature pipeline.",
+    "category": "Schema",
+    "description": "Test-only column",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "extreme_value": {
+    "action": "Verify units and heavy tails before clipping.",
+    "category": "Distributions",
+    "description": "Beyond the three-IQR outer fences",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html"
+    ]
+  },
+  "false_positive_gap": {
+    "action": "Check denominator support, selection effects and uncertainty before acting.",
+    "category": "Slices",
+    "description": "Subgroup false positive rate differs",
+    "requires": [
+      "target",
+      "probability",
+      "slices"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html"
+    ]
+  },
+  "fit_overlap": {
+    "action": "Fit all learned transforms on training records only.",
+    "category": "Provenance",
+    "description": "Fit log contains holdout IDs",
+    "requires": [
+      "sample_id",
+      "policy.lineage.fit_ids"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://scikit-learn.org/stable/common_pitfalls",
+      "https://arxiv.org/abs/2207.07048"
+    ]
+  },
+  "fit_unknown": {
+    "action": "Trace external preprocessing inputs.",
+    "category": "Provenance",
+    "description": "Fit log has unaccounted identifiers",
+    "requires": [
+      "sample_id",
+      "policy.lineage.fit_ids"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/common_pitfalls",
+      "https://arxiv.org/abs/2207.07048"
+    ]
+  },
+  "foreign_key": {
+    "action": "Refresh the lookup table and inspect orphan rows.",
+    "category": "Relationships",
+    "description": "Unknown reference key",
+    "requires": [
+      "policy.references"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/",
+      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html"
+    ]
+  },
+  "format": {
+    "action": "Check the input format and leading zeros.",
+    "category": "Contracts",
+    "description": "Value fails full pattern match",
+    "requires": [
+      "policy.columns"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "future_feature": {
+    "action": "Use point-in-time joins and enforce availability cutoffs.",
+    "category": "Chronology",
+    "description": "Feature recorded after prediction",
+    "requires": [
+      "timestamp",
+      "available_at"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ]
+  },
+  "group_dominance": {
+    "action": "Compare macro averages across entities.",
+    "category": "Groups",
+    "description": "One entity contributes at least half the rows",
+    "requires": [
+      "group"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html"
+    ]
+  },
+  "group_overlap": {
+    "action": "Use GroupShuffleSplit or GroupKFold for unseen-entity evaluation.",
+    "category": "Identity",
+    "description": "Shared entities across splits",
+    "requires": [
+      "group"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html"
+    ]
+  },
+  "holdout_reuse": {
+    "action": "Use a fresh evaluation set.",
+    "category": "Provenance",
+    "description": "Holdout used for tuning",
+    "requires": [
+      "policy.lineage"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://scikit-learn.org/stable/common_pitfalls",
+      "https://arxiv.org/abs/2207.07048"
+    ]
+  },
+  "id_overlap": {
+    "action": "Rebuild partitions using unique sample keys.",
+    "category": "Identity",
+    "description": "Sample IDs repeated across splits",
+    "requires": [
+      "sample_id"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html"
+    ]
+  },
+  "identifier": {
+    "action": "Exclude raw keys and split by entity.",
+    "category": "Schema",
+    "description": "Possible row identifier",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "image_invalid": {
+    "action": "Check file paths and recover corrupted originals.",
+    "category": "Images",
+    "description": "Image cannot be decoded",
+    "requires": [
+      "audit_images"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pillow.readthedocs.io/en/stable/reference/Image.html"
+    ]
+  },
+  "image_mode": {
+    "action": "Apply consistent color conversion.",
+    "category": "Images",
+    "description": "Unseen image mode",
+    "requires": [
+      "audit_images"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://pillow.readthedocs.io/en/stable/reference/Image.html"
+    ]
+  },
+  "image_near": {
+    "action": "Keep crops, resizes and augmentations with the source image.",
+    "category": "Images",
+    "description": "Similar image fingerprints across splits",
+    "requires": [
+      "audit_images"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "image_pixels": {
+    "action": "Group identical decoded images together.",
+    "category": "Images",
+    "description": "Matching oriented RGB pixels",
+    "requires": [
+      "audit_images"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://pillow.readthedocs.io/en/stable/reference/Image.html"
+    ]
+  },
+  "image_small": {
+    "action": "Verify expected resolution and thumbnail selection.",
+    "category": "Images",
+    "description": "Image side shorter than 32 pixels",
+    "requires": [
+      "audit_images"
+    ],
+    "severity": "info",
+    "sources": [
+      "https://pillow.readthedocs.io/en/stable/reference/Image.html"
+    ]
+  },
+  "image_uniform": {
+    "action": "Inspect blank captures and rendering failures.",
+    "category": "Images",
+    "description": "Very low grayscale entropy",
+    "requires": [
+      "audit_images"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://pillow.readthedocs.io/en/stable/reference/Image.html"
+    ]
+  },
+  "imbalance": {
+    "action": "Report per-class recall and compare a majority baseline.",
+    "category": "Labels",
+    "description": "One class dominates training",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "infinite": {
+    "action": "Guard division and log transforms.",
+    "category": "Quality",
+    "description": "Infinite values",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "invalid_coordinate": {
+    "action": "Check latitude and longitude order and use decimal degrees.",
+    "category": "Geography",
+    "description": "Coordinates missing or out of bounds",
+    "requires": [
+      "policy.geo"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.haversine_distances.html"
+    ]
+  },
+  "invalid_probability": {
+    "action": "Provide finite probabilities between zero and one.",
+    "category": "Predictions",
+    "description": "Invalid binary probability",
+    "requires": [
+      "target",
+      "probability"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/calibration",
+      "https://scikit-learn.org/dev/modules/generated/sklearn.dummy.DummyClassifier.html"
+    ]
+  },
+  "invalid_time": {
+    "action": "Supply ISO timestamps with explicit offsets.",
+    "category": "Chronology",
+    "description": "Missing or invalid times",
+    "requires": [
+      "timestamp"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ]
+  },
+  "invalid_weight": {
+    "action": "Repair weight calculations before fitting.",
+    "category": "Weights",
+    "description": "Missing, negative or infinite weight",
+    "requires": [
+      "policy.weight"
+    ],
+    "severity": "critical",
+    "sources": []
+  },
+  "irregular_time": {
+    "action": "Use duration-based windows for comparable horizons.",
+    "category": "Sampling",
+    "description": "Uneven intervals between distinct timestamps",
+    "requires": [
+      "timestamp"
+    ],
+    "severity": "info",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ]
+  },
+  "isolation_outlier": {
+    "action": "Review extreme rows and score sensitivity to unusual records.",
+    "category": "Models",
+    "description": "Novel numeric combinations",
+    "requires": [
+      "probes"
+    ],
+    "severity": "info",
+    "sources": [
+      "https://arxiv.org/abs/1610.06545",
+      "https://scikit-learn.org/dev/modules/outlier_detection.html",
+      "https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html"
+    ]
+  },
+  "js_distance": {
+    "action": "Review changes to the category mix.",
+    "category": "Distributions",
+    "description": "Category Jensen-Shannon distance is high",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html"
+    ]
+  },
+  "key_overlap": {
+    "action": "Partition by the complete composite identifier.",
+    "category": "Relationships",
+    "description": "Compound keys cross splits",
+    "requires": [
+      "policy.keys"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/",
+      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html"
+    ]
+  },
+  "kind": {
+    "action": "Parse the field with an explicit dtype.",
+    "category": "Contracts",
+    "description": "Unexpected logical type",
+    "requires": [
+      "policy.columns"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "label_shift": {
+    "action": "Inspect sampling and report class-conditional metrics.",
+    "category": "Labels",
+    "description": "Class proportions differ",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "label_type": {
+    "action": "Align label codecs before evaluation.",
+    "category": "Outcomes",
+    "description": "Numeric and nonnumeric label representations differ",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "label_window": {
+    "action": "Use only labels known before the holdout begins.",
+    "category": "Chronology",
+    "description": "Training outcomes unavailable before test starts",
+    "requires": [
+      "timestamp",
+      "label_time"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ]
+  },
+  "length": {
+    "action": "Check fixed-width parsing and truncation.",
+    "category": "Contracts",
+    "description": "Unexpected text length",
+    "requires": [
+      "policy.columns"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "length_shift": {
+    "action": "Check truncation and serialization.",
+    "category": "Categories",
+    "description": "Median text width changed substantially",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "lost_category": {
+    "action": "Check whether key segments are evaluated.",
+    "category": "Categories",
+    "description": "Training categories missing in test",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "mapping": {
+    "action": "Verify availability at prediction time. Fit target encoders out of fold.",
+    "category": "Proxies",
+    "description": "Repeated values determine the label",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html"
+    ]
+  },
+  "minority_category": {
+    "action": "Inspect typos and handle rare levels in each training fold.",
+    "category": "Categories",
+    "description": "Singleton categories",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "missing_feature": {
+    "action": "Align feature schemas before evaluation.",
+    "category": "Schema",
+    "description": "Training feature missing in test",
+    "requires": [],
+    "severity": "critical",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "missing_group": {
+    "action": "Resolve missing identities before splitting.",
+    "category": "Identity",
+    "description": "Unknown group membership",
+    "requires": [
+      "group"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html"
+    ]
+  },
+  "missing_id": {
+    "action": "Repair missing keys before linking records.",
+    "category": "Identity",
+    "description": "Missing sample ID",
+    "requires": [
+      "sample_id"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html"
+    ]
+  },
+  "missing_proxy": {
+    "action": "Inspect outcome-dependent collection before imputing.",
+    "category": "Proxies",
+    "description": "Missingness determines the label",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html"
+    ]
+  },
+  "missing_shift": {
+    "action": "Compare collection and imputation pipelines.",
+    "category": "Drift",
+    "description": "Missingness differs by at least 20 percentage points",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "missing_slice": {
+    "action": "Check who is missing from subgroup comparisons.",
+    "category": "Slices",
+    "description": "Unknown subgroup",
+    "requires": [
+      "target",
+      "probability",
+      "slices"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html"
+    ]
+  },
+  "missing_target": {
+    "action": "Exclude unlabelled rows from supervised scoring.",
+    "category": "Labels",
+    "description": "Labels missing",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "mixed_numeric": {
+    "action": "Check decimal conventions and enforce a declared type.",
+    "category": "Parsing",
+    "description": "Numeric and nonnumeric strings coexist",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://docs.deepchecks.com/dev/tabular/auto_checks/data_integrity/plot_mixed_nulls.html"
+    ]
+  },
+  "near": {
+    "action": "Inspect nearest neighbours and group related measurements before splitting.",
+    "category": "Overlap",
+    "description": "Nearby numeric vectors across splits",
+    "requires": [
+      "near"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "new_class": {
+    "action": "Review label vocabulary and split coverage.",
+    "category": "Labels",
+    "description": "Untrained classes in evaluation",
+    "requires": [
+      "target"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "nonfinite_label": {
+    "action": "Correct invalid label arithmetic before scoring.",
+    "category": "Outcomes",
+    "description": "Infinite outcome",
+    "requires": [
+      "target"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "normalized": {
+    "action": "Canonicalize whitespace, Unicode and case before deduplication.",
+    "category": "Overlap",
+    "description": "Feature rows match after text normalization",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "null_token": {
+    "action": "Define domain-specific missing markers on import.",
+    "category": "Parsing",
+    "description": "Possible textual null token",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://docs.deepchecks.com/dev/tabular/auto_checks/data_integrity/plot_mixed_nulls.html"
+    ]
+  },
+  "numeric_shift": {
+    "action": "Compare quantiles and evaluate performance by cohort.",
+    "category": "Drift",
+    "description": "Numeric distributions differ",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "order": {
+    "action": "Select by column name before converting to arrays.",
+    "category": "Schema",
+    "description": "Feature order differs",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "ordered_pair": {
+    "action": "Check interval endpoints and units.",
+    "category": "Relationships",
+    "description": "Left column exceeds right column",
+    "requires": [
+      "policy.ordered"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/",
+      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html"
+    ]
+  },
+  "out_of_range": {
+    "action": "Check units and test extrapolation behaviour.",
+    "category": "Drift",
+    "description": "At least 10% of test values outside train range",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "padding": {
+    "action": "Trim nonsemantic padding before joins.",
+    "category": "Parsing",
+    "description": "Leading or trailing whitespace",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://docs.deepchecks.com/dev/tabular/auto_checks/data_integrity/plot_mixed_nulls.html"
+    ]
+  },
+  "partial_match": {
+    "action": "Review sample provenance. Split duplicate families together if they share a source.",
+    "category": "Overlap",
+    "description": "Match on shared features only",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "pre_split_resampling": {
+    "action": "Resample only inside each training fold.",
+    "category": "Provenance",
+    "description": "Resampling before splitting declared",
+    "requires": [
+      "policy.lineage"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://scikit-learn.org/stable/common_pitfalls",
+      "https://arxiv.org/abs/2207.07048"
+    ]
+  },
+  "prediction_collapse": {
+    "action": "Check thresholds, class skew and score scaling.",
+    "category": "Predictions",
+    "description": "Only one decision at threshold 0.5",
+    "requires": [
+      "target",
+      "probability"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/calibration",
+      "https://scikit-learn.org/dev/modules/generated/sklearn.dummy.DummyClassifier.html"
+    ]
+  },
+  "rank_proxy": {
+    "action": "Check whether the feature ranks or transforms labels.",
+    "category": "Dependence",
+    "description": "Almost monotonic target relationship",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html"
+    ]
+  },
+  "rare_class": {
+    "action": "Check fold support before stratifying.",
+    "category": "Labels",
+    "description": "Fewer than five training examples for a class",
+    "requires": [
+      "target"
+    ],
+    "severity": "info",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "recall_gap": {
+    "action": "Check denominator support, selection effects and uncertainty before acting.",
+    "category": "Slices",
+    "description": "Subgroup recall differs",
+    "requires": [
+      "target",
+      "probability",
+      "slices"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html"
+    ]
+  },
+  "redundant_numeric": {
+    "action": "Ablate redundant channels and check conditioning.",
+    "category": "Dependence",
+    "description": "Nearly linear feature pair",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html"
+    ]
+  },
+  "regression_shift": {
+    "action": "Inspect error by target quantile.",
+    "category": "Outcomes",
+    "description": "Regression label distribution changed",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "repeated_time": {
+    "action": "Keep tied events together in chronological splits.",
+    "category": "Sampling",
+    "description": "Tied timestamps",
+    "requires": [
+      "timestamp"
+    ],
+    "severity": "info",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ]
+  },
+  "required_column": {
+    "action": "Restore the column or revise the contract.",
+    "category": "Contracts",
+    "description": "Declared column absent",
+    "requires": [
+      "policy.columns"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "required_value": {
+    "action": "Restore missing records before joining.",
+    "category": "Contracts",
+    "description": "Required value missing",
+    "requires": [
+      "policy.columns"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "row_count": {
+    "action": "Check partition filters and load completion.",
+    "category": "Relationships",
+    "description": "Partition size outside contract",
+    "requires": [
+      "policy.rows"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/",
+      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html"
+    ]
+  },
+  "row_sum": {
+    "action": "Inspect missing components and normalization.",
+    "category": "Relationships",
+    "description": "Row sum differs from declared total",
+    "requires": [
+      "policy.sums"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/uniqueness/",
+      "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/dq-catalog-create-ruleset.html"
+    ]
+  },
+  "scale_shift": {
+    "action": "Check unit conversion and clipping.",
+    "category": "Distributions",
+    "description": "Test/train standard deviation ratio changed",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html"
+    ]
+  },
+  "selection_gap": {
+    "action": "Check denominator support, selection effects and uncertainty before acting.",
+    "category": "Slices",
+    "description": "Subgroup selection rate differs",
+    "requires": [
+      "target",
+      "probability",
+      "slices"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html"
+    ]
+  },
+  "single_feature": {
+    "action": "Audit feature creation time and evaluate without this input.",
+    "category": "Models",
+    "description": "One feature predicts almost all classes correctly",
+    "requires": [
+      "probes",
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://arxiv.org/abs/1610.06545",
+      "https://scikit-learn.org/dev/modules/outlier_detection.html",
+      "https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html"
+    ]
+  },
+  "single_target": {
+    "action": "Inspect labels and split composition.",
+    "category": "Labels",
+    "description": "Insufficient target variation",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "small_slice": {
+    "action": "Collect more examples and report uncertainty.",
+    "category": "Slices",
+    "description": "Group has fewer than 20 scored examples",
+    "requires": [
+      "target",
+      "probability",
+      "slices"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://fairlearn.org/main/api_reference/generated/fairlearn.metrics.MetricFrame.html"
+    ]
+  },
+  "sparse": {
+    "action": "Inspect how this field is collected.",
+    "category": "Quality",
+    "description": "At least half missing",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "spatial_overlap": {
+    "action": "Separate geographic blocks with a buffer.",
+    "category": "Geography",
+    "description": "Nearby training locations",
+    "requires": [
+      "policy.geo"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.haversine_distances.html"
+    ]
+  },
+  "target_copy": {
+    "action": "Remove label copies and audit upstream joins.",
+    "category": "Proxies",
+    "description": "Feature equals target on observed pairs",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.deepchecks.com/0.6/checks_gallery/tabular/methodology/plot_single_feature_contribution_train_test.html"
+    ]
+  },
+  "target_encoding": {
+    "action": "Cross-fit encoders within training folds.",
+    "category": "Provenance",
+    "description": "In-sample target encoding declared",
+    "requires": [
+      "policy.lineage"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://scikit-learn.org/stable/common_pitfalls",
+      "https://arxiv.org/abs/2207.07048"
+    ]
+  },
+  "test_duplicates": {
+    "action": "Check sampling weights and accidental repeated imports.",
+    "category": "Repetition",
+    "description": "Repeated feature vectors within split",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://arxiv.org/abs/2207.07048"
+    ]
+  },
+  "text_near": {
+    "action": "Review shared templates and group edited versions together.",
+    "category": "Text",
+    "description": "Very similar character n-grams",
+    "requires": [
+      "text"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html"
+    ]
+  },
+  "time_overlap": {
+    "action": "Split chronologically and keep equal timestamps together.",
+    "category": "Chronology",
+    "description": "Training samples at or after first test prediction",
+    "requires": [
+      "timestamp"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://docs.feast.dev/v0.42-branch/getting-started/concepts/point-in-time-joins",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ]
+  },
+  "time_reversal": {
+    "action": "Sort before positional time validation.",
+    "category": "Sampling",
+    "description": "Time decreases in row order",
+    "requires": [
+      "timestamp"
+    ],
+    "severity": "info",
+    "sources": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ]
+  },
+  "train_duplicates": {
+    "action": "Check sampling weights and accidental repeated imports.",
+    "category": "Repetition",
+    "description": "Repeated feature vectors within split",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://arxiv.org/abs/2207.07048"
+    ]
+  },
+  "type_change": {
+    "action": "Declare a common schema when loading.",
+    "category": "Schema",
+    "description": "Numeric type differs across splits",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "unicode_variant": {
+    "action": "Review Unicode normalization for lookup keys.",
+    "category": "Parsing",
+    "description": "Compatibility normalization changes text",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://docs.deepchecks.com/dev/tabular/auto_checks/data_integrity/plot_mixed_nulls.html"
+    ]
+  },
+  "unique": {
+    "action": "Review repeated keys and join cardinality.",
+    "category": "Contracts",
+    "description": "Field must be unique",
+    "requires": [
+      "policy.columns"
+    ],
+    "severity": "critical",
+    "sources": [
+      "https://pandera.readthedocs.io/en/latest/reference/generated/pandera.api.checks.Check.html"
+    ]
+  },
+  "unseen": {
+    "action": "Handle unknown values in the fitted encoder.",
+    "category": "Drift",
+    "description": "Categories absent from training",
+    "requires": [],
+    "severity": "info",
+    "sources": [
+      "https://www.tensorflow.org/tfx/tutorials/data_validation/tfdv_basic"
+    ]
+  },
+  "wasserstein": {
+    "action": "Compare feature quantiles by source.",
+    "category": "Distributions",
+    "description": "Transport distance exceeds training scale threshold",
+    "requires": [],
+    "severity": "warning",
+    "sources": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html"
+    ]
+  },
+  "within_conflict": {
+    "action": "Review annotation history and omitted context.",
+    "category": "Outcomes",
+    "description": "Different outcomes for identical inputs",
+    "requires": [
+      "target"
+    ],
+    "severity": "warning",
+    "sources": [
+      "https://docs.cleanlab.ai/stable/cleanlab/datalab/guide/issue_type_description.html"
+    ]
+  },
+  "zero_weight": {
+    "action": "Verify intentional exclusions.",
+    "category": "Weights",
+    "description": "Samples have no weight",
+    "requires": [
+      "policy.weight"
+    ],
+    "severity": "info",
+    "sources": []
+  }
+}

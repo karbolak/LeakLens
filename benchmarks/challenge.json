@@ -1,0 +1,98 @@
+[
+  [
+    "keyword helper",
+    "holdout_fit",
+    "def fit_model(model, *, data, labels):\n    return model.fit(data, labels)\na,b,c,d=train_test_split(x,y,random_state=0)\nfit_model(m,data=b,labels=d)",
+    "def fit_model(model, *, data, labels):\n    return model.fit(data, labels)\na,b,c,d=train_test_split(x,y,random_state=0)\nfit_model(m,data=a,labels=c)"
+  ],
+  [
+    "second split",
+    "holdout_fit",
+    "parts=train_test_split(x,y,random_state=42)\nclf.fit(parts[1],parts[3])",
+    "parts=train_test_split(x,y,random_state=42)\nclf.fit(parts[0],parts[2])"
+  ],
+  [
+    "dataframe mutation",
+    "pre_split_fit",
+    "df['z']=StandardScaler().fit_transform(df[['x']])\ntrain_test_split(df,random_state=1)",
+    "df['z']=df['x'].abs()\ntrain_test_split(df,random_state=1)"
+  ],
+  [
+    "manual normalization",
+    "pre_split_fit",
+    "scaled=(X-X.mean())/X.std()\ntrain_test_split(scaled,random_state=1)",
+    "scaled=X/255\ntrain_test_split(scaled,random_state=1)"
+  ],
+  [
+    "wrapped hyperparameters",
+    "holdout_tuning",
+    "search=RandomizedSearchCV(m,p)\na,b,c,d=train_test_split(x,y,random_state=1)\nsearch.fit(X=b,y=d)",
+    "search=RandomizedSearchCV(m,p)\na,b,c,d=train_test_split(x,y,random_state=1)\nsearch.fit(X=a,y=c)"
+  ],
+  [
+    "transformed copy",
+    "pre_cv_fit",
+    "v=TfidfVectorizer()\nz=v.fit_transform(docs)\ncross_val_score(model,z.copy(),y)",
+    "v=TfidfVectorizer()\ncross_val_score(make_pipeline(v,model),docs,y)"
+  ],
+  [
+    "indirect callable",
+    "holdout_fit",
+    "a,b=train_test_split(x,random_state=1)\napply_model=getattr(model,'fit')\napply_model(b)",
+    "a,b=train_test_split(x,random_state=1)\napply_model=getattr(model,'fit')\napply_model(a)"
+  ],
+  [
+    "column shift",
+    "future_shift",
+    "df.shift(-1,axis='index')",
+    "df.shift(-1,axis='columns')"
+  ],
+  [
+    "probability vs prediction",
+    "hard_auc",
+    "p=model.predict(x)\nq=p.copy()\nroc_auc_score(y_true=y,y_score=q)",
+    "p=model.predict_proba(x)[:,1]\nq=p.copy()\nroc_auc_score(y_true=y,y_score=q)"
+  ],
+  [
+    "held out scoring",
+    "train_metric",
+    "a,b,c,d=train_test_split(x,y,random_state=24)\nm.fit(a,c)\np=m.predict_proba(a)[:,1]\nroc_auc_score(c,p)",
+    "a,b,c,d=train_test_split(x,y,random_state=24)\nm.fit(a,c)\np=m.predict_proba(b)[:,1]\nroc_auc_score(d,p)"
+  ],
+  [
+    "precomputed validation set",
+    "holdout_monitor",
+    "a,b,c,d=train_test_split(x,y,random_state=3)\nval=[(b,d)]\nm.fit(a,c,eval_set=val)",
+    "a,b,c,d=train_test_split(x,y,random_state=3)\nval=[(dev,labels)]\nm.fit(a,c,eval_set=val)"
+  ],
+  [
+    "branch selected",
+    "pre_split_fit",
+    "def scale(x,use):\n    if use:\n        return StandardScaler().fit_transform(x)\n    return x\nz=scale(x,True)\ntrain_test_split(z,random_state=7)",
+    "def scale(x,use):\n    if use:\n        return StandardScaler().fit_transform(x)\n    return x\nz=scale(x,False)\ntrain_test_split(z,random_state=7)"
+  ],
+  [
+    "conditional use",
+    "holdout_fit",
+    "a,b=train_test_split(x,random_state=0)\nuse_test=True\nif use_test:\n    clf.fit(b)",
+    "a,b=train_test_split(x,random_state=0)\nuse_test=False\nif use_test:\n    clf.fit(b)"
+  ],
+  [
+    "dynamic feature",
+    "pre_split_fit",
+    "preprocessor = StandardScaler()\nmethod = '_'.join(['fit','transform'])\nscaled = getattr(preprocessor,method)(X)\ntrain_test_split(scaled, random_state=42)",
+    "scaled = X.copy()\ntrain_test_split(scaled, random_state=42)"
+  ],
+  [
+    "function selection",
+    "pre_split_selection",
+    "def select(x,y):\n    from sklearn.feature_selection import SelectKBest\n    return SelectKBest().fit_transform(x,y)\ntrain_test_split(select(x,y), random_state=0)",
+    "def select(x,y):\n    return x[:, :5]\ntrain_test_split(select(x,y), random_state=0)"
+  ],
+  [
+    "fold pipeline",
+    "pre_cv_fit",
+    "p=Pipeline(steps)\nfeats=p.fit_transform(x)\ncross_val_score(m,feats,y)",
+    "p=Pipeline(steps)\ncross_val_score(p,x,y)"
+  ]
+]

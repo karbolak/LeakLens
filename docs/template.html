@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeakLens · Check reference</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#193234;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1080px;margin:auto;padding:28px 5%}header{background:#102e32;color:#fff}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}nav b{margin-right:auto;letter-spacing:-.7px;font-size:22px}
+header a{color:#c3efde}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.045em;line-height:1.04;margin:36px 0 12px}
+header p{max-width:650px;color:#d0dfdf}a{color:#126253;text-underline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border-radius:10px;background:#082124;color:#b9f4d0;font-size:14px}
+h2{font-size:20px;margin-top:0}form{display:flex;gap:10px;flex-wrap:wrap}
+select,input{font:inherit;padding:12px;border:1px solid #becac4;border-radius:8px;min-width:0;background:white;color:inherit}
+input{flex:1 1 270px}select{flex:1 1 180px}#status{font-size:14px;color:#49635f}details{background:white;border:1px solid #dfe5df;border-radius:10px;margin-bottom:8px}
+summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns: minmax(0,1.2fr) minmax(0,2fr) auto;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}code,small{font:600 14px monospace;overflow-wrap:anywhere;color:#006756}
+small{font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:#ecf4ec;padding:4px 8px;border-radius:6px}
+details[open]{border-color:#40816e}details[open] summary{background:#eff6ef}details div{padding:0 18px 14px;overflow-wrap:anywhere}
+details:target{outline:2px solid #40816e}details p{margin:10px 0}summary span{font-size:15px}
+@media(max-width:680px){summary{grid-template-columns:1fr auto}summary span{grid-row:2;grid-column:1/-1}small{grid-column:2;grid-row:1}nav{gap:10px}}
+</style></head>
+<body><header><div>
+<nav><b>LeakLens</b><a href="guide.md">Field guide</a><a href="../examples/report.html">Example report</a><a href="../skills/leaklens/SKILL.md">Agent skill</a></nav>
+<h1>Check reference</h1>
+<p>Find the evidence behind an alert, see what inputs it needs and choose a repair. Expand a row for details.</p>
+<pre>leaklens plan train.csv
+leaklens checks group_overlap
+leaklens scan src</pre></div></header>
+<main><h2>Explore the catalog</h2>
+<form><input id="query" type="search" aria-label="Search checks" placeholder="Search by code, risk or repair">
+<select id="category" aria-label="Category"><option value="">All categories</option>%%OPTIONS%%</select></form>
+<p id="status" role="status"></p>
+<section>%%CARDS%%</section>
+</main>
+<script>
+const q=document.querySelector('#query'),cat=document.querySelector('#category'),rows=[...document.querySelectorAll('details')];
+function filter(){
+ let n=0;
+ for(const row of rows){
+ row.hidden=!!((cat.value&&row.dataset.category!==cat.value)||!row.textContent.toLowerCase().includes(q.value.toLowerCase().trim()));
+ if(!row.hidden)n++;
+ }
+ document.querySelector('#status').textContent=n+' of '+rows.length+' entries · 122 data checks and %%SOURCE_COUNT%% source diagnostics';
+}
+function jump(){
+ const hit=document.getElementById(location.hash.slice(1));
+ if(hit?.tagName==='DETAILS'){q.value=cat.value='';filter();hit.open=true;hit.scrollIntoView();}
+}
+document.querySelector('form').onsubmit=e=>e.preventDefault();
+q.oninput=cat.onchange=filter;window.onhashchange=jump;filter();jump();
+</script></body></html>

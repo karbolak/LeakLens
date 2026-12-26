@@ -1,0 +1,948 @@
+{
+  "audit_findings": {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Page through a recent audit's findings, optionally filtered by exact code. Omits sample positions and raw records.",
+    "inputSchema": {
+      "properties": {
+        "audit_id": {
+          "title": "Audit Id",
+          "type": "string"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "limit": {
+          "default": 12,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "audit_id"
+      ],
+      "title": "audit_findingsArguments",
+      "type": "object"
+    },
+    "name": "audit_findings",
+    "outputSchema": {
+      "$defs": {
+        "Alert": {
+          "properties": {
+            "action": {
+              "title": "Action",
+              "type": "string"
+            },
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "column": {
+              "title": "Column",
+              "type": "string"
+            },
+            "count": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Count"
+            },
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "scope": {
+              "title": "Scope",
+              "type": "string"
+            },
+            "severity": {
+              "title": "Severity",
+              "type": "string"
+            }
+          },
+          "required": [
+            "description",
+            "code",
+            "severity",
+            "column",
+            "scope",
+            "count",
+            "action"
+          ],
+          "title": "Alert",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Alert"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "items"
+      ],
+      "title": "AlertPage",
+      "type": "object"
+    }
+  },
+  "audit_plan": {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Suggest roles from a training CSV. Verify their meaning before calling audit_split.",
+    "inputSchema": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "audit_planArguments",
+      "type": "object"
+    },
+    "name": "audit_plan",
+    "outputSchema": {
+      "properties": {
+        "evidence": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "title": "Evidence",
+          "type": "object"
+        },
+        "guidance": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Guidance",
+          "type": "array"
+        },
+        "roles": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Roles",
+          "type": "object"
+        },
+        "rows": {
+          "title": "Rows",
+          "type": "integer"
+        },
+        "task": {
+          "title": "Task",
+          "type": "string"
+        },
+        "unconfirmed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unconfirmed",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rows",
+        "task",
+        "roles",
+        "evidence",
+        "guidance",
+        "unconfirmed"
+      ],
+      "title": "Plan",
+      "type": "object"
+    }
+  },
+  "audit_split": {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Audit CSVs with explicit roles. Use group for entity isolation and timestamp for chronology. Returns up to 12 alerts and an in-memory ID. Does not fit models.",
+    "inputSchema": {
+      "properties": {
+        "available_at": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Available At"
+        },
+        "exclude": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exclude"
+        },
+        "features": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Features"
+        },
+        "gap": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gap"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "label_time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label Time"
+        },
+        "preset": {
+          "default": "standard",
+          "enum": [
+            "quick",
+            "standard",
+            "strict",
+            "medical",
+            "timeseries"
+          ],
+          "title": "Preset",
+          "type": "string"
+        },
+        "probability": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Probability"
+        },
+        "sample_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Id"
+        },
+        "slices": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slices"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "task": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "classification",
+            "regression"
+          ],
+          "title": "Task",
+          "type": "string"
+        },
+        "test": {
+          "title": "Test",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamp"
+        },
+        "train": {
+          "title": "Train",
+          "type": "string"
+        }
+      },
+      "required": [
+        "train",
+        "test"
+      ],
+      "title": "audit_splitArguments",
+      "type": "object"
+    },
+    "name": "audit_split",
+    "outputSchema": {
+      "$defs": {
+        "Alert": {
+          "properties": {
+            "action": {
+              "title": "Action",
+              "type": "string"
+            },
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "column": {
+              "title": "Column",
+              "type": "string"
+            },
+            "count": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Count"
+            },
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "scope": {
+              "title": "Scope",
+              "type": "string"
+            },
+            "severity": {
+              "title": "Severity",
+              "type": "string"
+            }
+          },
+          "required": [
+            "description",
+            "code",
+            "severity",
+            "column",
+            "scope",
+            "count",
+            "action"
+          ],
+          "title": "Alert",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "audit_id": {
+          "title": "Audit Id",
+          "type": "string"
+        },
+        "checked": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Checked",
+          "type": "array"
+        },
+        "checks_run": {
+          "title": "Checks Run",
+          "type": "integer"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "fail_on": {
+          "title": "Fail On",
+          "type": "string"
+        },
+        "failed": {
+          "title": "Failed",
+          "type": "boolean"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Alert"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "omitted": {
+          "title": "Omitted",
+          "type": "integer"
+        },
+        "rows": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Rows",
+          "type": "object"
+        }
+      },
+      "required": [
+        "rows",
+        "checked",
+        "fail_on",
+        "audit_id",
+        "failed",
+        "counts",
+        "checks_run",
+        "omitted",
+        "findings",
+        "notes"
+      ],
+      "title": "Summary",
+      "type": "object"
+    }
+  },
+  "compare_audits": {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Compare two recent audit IDs. Unchecked means lost coverage, not a verified repair.",
+    "inputSchema": {
+      "properties": {
+        "after": {
+          "title": "After",
+          "type": "string"
+        },
+        "before": {
+          "title": "Before",
+          "type": "string"
+        },
+        "limit": {
+          "default": 12,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "title": "compare_auditsArguments",
+      "type": "object"
+    },
+    "name": "compare_audits",
+    "outputSchema": {
+      "$defs": {
+        "Change": {
+          "properties": {
+            "after": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            },
+            "before": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            },
+            "change": {
+              "title": "Change",
+              "type": "string"
+            },
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "column": {
+              "title": "Column",
+              "type": "string"
+            },
+            "scope": {
+              "title": "Scope",
+              "type": "string"
+            }
+          },
+          "required": [
+            "change",
+            "code",
+            "scope",
+            "column",
+            "before",
+            "after"
+          ],
+          "title": "Change",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "counts",
+        "items"
+      ],
+      "title": "Delta",
+      "type": "object"
+    }
+  },
+  "scan_source": {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Read a .py file, .ipynb notebook or directory without executing it. Locations are one-based.",
+    "inputSchema": {
+      "properties": {
+        "limit": {
+          "default": 12,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "scan_sourceArguments",
+      "type": "object"
+    },
+    "name": "scan_source",
+    "outputSchema": {
+      "$defs": {
+        "Related": {
+          "properties": {
+            "cell": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cell"
+            },
+            "line": {
+              "title": "Line",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cell",
+            "line"
+          ],
+          "title": "Related",
+          "type": "object"
+        },
+        "Skipped": {
+          "properties": {
+            "cell": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cell"
+            },
+            "file": {
+              "title": "File",
+              "type": "string"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            }
+          },
+          "required": [
+            "file",
+            "reason"
+          ],
+          "title": "Skipped",
+          "type": "object"
+        },
+        "SourceAlert": {
+          "properties": {
+            "action": {
+              "title": "Action",
+              "type": "string"
+            },
+            "cell": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cell"
+            },
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "file": {
+              "title": "File",
+              "type": "string"
+            },
+            "line": {
+              "title": "Line",
+              "type": "integer"
+            },
+            "related": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Related"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "code",
+            "file",
+            "cell",
+            "line",
+            "action"
+          ],
+          "title": "SourceAlert",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "files": {
+          "title": "Files",
+          "type": "integer"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/SourceAlert"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "skipped": {
+          "items": {
+            "$ref": "#/$defs/Skipped"
+          },
+          "title": "Skipped",
+          "type": "array"
+        },
+        "skipped_total": {
+          "title": "Skipped Total",
+          "type": "integer"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "files",
+        "total",
+        "findings",
+        "skipped",
+        "skipped_total"
+      ],
+      "title": "ScanPage",
+      "type": "object"
+    }
+  },
+  "search_checks": {
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Search by code, category, risk or remediation. Exact codes sort first.",
+    "inputSchema": {
+      "properties": {
+        "limit": {
+          "default": 12,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "query": {
+          "default": "",
+          "title": "Query",
+          "type": "string"
+        }
+      },
+      "title": "search_checksArguments",
+      "type": "object"
+    },
+    "name": "search_checks",
+    "outputSchema": {
+      "$defs": {
+        "Entry": {
+          "properties": {
+            "action": {
+              "title": "Action",
+              "type": "string"
+            },
+            "category": {
+              "title": "Category",
+              "type": "string"
+            },
+            "code": {
+              "title": "Code",
+              "type": "string"
+            },
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "requires": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Requires",
+              "type": "array"
+            },
+            "severity": {
+              "title": "Severity",
+              "type": "string"
+            },
+            "sources": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Sources",
+              "type": "array"
+            }
+          },
+          "required": [
+            "code",
+            "description",
+            "category",
+            "severity",
+            "action",
+            "requires",
+            "sources"
+          ],
+          "title": "Entry",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Entry"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "items"
+      ],
+      "title": "CatalogPage",
+      "type": "object"
+    }
+  }
+}

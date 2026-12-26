@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>LeakLens | Split audit</title>
+<style>
+body{background:#f4f6f7;color:#152f39;font:16px/1.5 system-ui;margin:4vh auto;max-width:900px;padding:0 5%;overflow-wrap:anywhere}
+header{background:#103740;color:white;border-radius:16px;padding:28px}header small{color:#82ebcd}
+h1{font-size:clamp(28px,6vw,48px);margin:8px 0;letter-spacing:-.04em}
+article,details{background:white;padding:20px;margin:12px 0;border-radius:8px;border-left:5px solid var(--tone,#386491)}
+.critical{--tone:#ad3149}.warning{--tone:#915600}small{font:bold 13px monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--tone,#386491)}
+h2{margin:6px 0;font-size:20px}div{color:#516570}p{margin-bottom:0}select,input{padding:10px;border:1px solid #abc;border-radius:6px;font:inherit;max-width:100%;box-sizing:border-box}summary{cursor:pointer}
+</style><header><small>LeakLens / split audit</small><h1>9 findings</h1>
+4 training · 3 test · 3 shared features · 44 checks run</header>
+<details open><summary>Coverage and assumptions</summary>
+<p>Positions start at zero within each split. Up to five examples shown. A match can occur naturally. Verify how records were collected before changing your split.</p>
+<p>Numeric near matches disabled. Set near to an RMS distance in training standard deviations.</p>
+
+<details><summary>Checks run</summary>absent_class, blank, category_alias, class_group_support, conflict, constant, control_char, duplicate_column, empty_column, empty_row, exact, extra_feature, group_overlap, identifier, imbalance, infinite, invalid_time, irregular_time, label_type, missing_feature, missing_group, missing_shift, missing_target, mixed_numeric, new_class, nonfinite_label, normalized, null_token, order, out_of_range, padding, rare_class, repeated_time, single_target, sparse, target_copy, test_duplicates, time_overlap, time_reversal, train_duplicates, type_change, unicode_variant, unseen, within_conflict</details></details>
+<select aria-label="Severity" id="level"><option value="">All severities</option><option value="critical">Critical (2)</option><option value="warning">Warning (3)</option><option value="info">Info (4)</option></select>
+<input type="search" aria-label="Filter findings" placeholder="Search findings" id="query">
+<article class="critical"><small>critical &nbsp; / &nbsp; group_overlap</small>
+            <h2>Shared entities across splits</h2><div>test · subject  · 1 rows · positions 0 </div>
+            <p><b>Next step</b> &nbsp; Choose a chronological cutoff. Evaluate only later entities absent from training. Recheck class support and label availability.</p></article><article class="critical"><small>critical &nbsp; / &nbsp; time_overlap</small>
+            <h2>Training samples at or after first test prediction</h2><div>train · visit  · 1 rows · positions 3 </div>
+            <p><b>Next step</b> &nbsp; Choose a chronological cutoff. Evaluate only later entities absent from training. Recheck class support and label availability.</p></article><article class="warning"><small>warning &nbsp; / &nbsp; exact</small>
+            <h2>Identical feature vectors across splits</h2><div>test ·   · 1 rows · positions 0 · train → test 1 → 0 </div>
+            <p><b>Next step</b> &nbsp; Review sample provenance. Split duplicate families together if they share a source.</p></article><article class="warning"><small>warning &nbsp; / &nbsp; conflict</small>
+            <h2>Matching features have different labels</h2><div>test · label  · 1 rows · positions 0 </div>
+            <p><b>Next step</b> &nbsp; Check annotation consistency and missing explanatory features.</p></article><article class="warning"><small>warning &nbsp; / &nbsp; normalized</small>
+            <h2>Feature rows match after text normalization</h2><div>test ·   · 1 rows · positions 2 </div>
+            <p><b>Next step</b> &nbsp; Canonicalize whitespace, Unicode and case before deduplication.</p></article><article class="info"><small>info &nbsp; / &nbsp; rare_class</small>
+            <h2>Fewer than five training examples for a class</h2><div>train · label  </div>
+            <p><b>Next step</b> &nbsp; Check fold support before stratifying.</p></article><article class="info"><small>info &nbsp; / &nbsp; unseen</small>
+            <h2>Categories absent from training</h2><div>test · site  · 2 rows · positions 1, 2 </div>
+            <p><b>Next step</b> &nbsp; Handle unknown values in the fitted encoder.</p></article><article class="info"><small>info &nbsp; / &nbsp; irregular_time</small>
+            <h2>Uneven intervals between distinct timestamps</h2><div>train · visit  </div>
+            <p><b>Next step</b> &nbsp; Use duration-based windows for comparable horizons.</p></article><article class="info"><small>info &nbsp; / &nbsp; irregular_time</small>
+            <h2>Uneven intervals between distinct timestamps</h2><div>test · visit  </div>
+            <p><b>Next step</b> &nbsp; Use duration-based windows for comparable horizons.</p></article><script>
+const q=document.querySelector('#query'), level=document.querySelector('#level');
+function filterCards(){for(const card of document.querySelectorAll('article')){
+card.hidden=(level.value && card.className!==level.value)||!card.textContent.toLowerCase().includes(q.value.toLowerCase())
+}}
+q.oninput=level.onchange=filterCards;
+</script></html>

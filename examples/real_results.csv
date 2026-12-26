@@ -1,0 +1,16 @@
+dataset,seed,train,test,checks,critical_before,injected_row_found,observed_before
+iris,0,112,38,38,False,True,exact single_feature
+iris,1,112,38,38,False,True,exact extreme_value
+iris,2,112,38,38,False,True,train_duplicates
+iris,3,112,38,38,False,True,single_feature test_duplicates
+iris,4,112,38,38,False,True,single_feature test_duplicates
+wine,0,133,45,39,False,True,
+wine,1,133,45,39,False,True,extreme_value
+wine,2,133,45,39,False,True,extreme_value isolation_outlier
+wine,3,133,45,39,False,True,
+wine,4,133,45,39,False,True,
+diabetes,0,331,111,36,False,True,extreme_value
+diabetes,1,331,111,36,False,True,extreme_value isolation_outlier
+diabetes,2,331,111,36,False,True,isolation_outlier
+diabetes,3,331,111,36,False,True,isolation_outlier
+diabetes,4,331,111,36,False,True,isolation_outlier
